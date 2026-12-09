@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "postgale": {
+      "type": "http",
+      "url": "https://postgale.com/mcp"
+    }
+  }
+}

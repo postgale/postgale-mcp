@@ -1,0 +1,214 @@
+<img src="logo.png" width="96" alt="Postgale">
+
+# Postgale MCP
+
+**Let AI agents publish and manage social media, with a human approval queue in front of anything that goes live.**
+
+Postgale is a hosted MCP server and REST API operated by Logic Minds LLC. There is nothing to install or run: connect your MCP client to the hosted endpoint. This repository contains documentation and the registry `server.json` only, no code.
+
+## Endpoint and transport
+
+```
+https://postgale.com/mcp
+```
+
+- Alias: `https://postgale.com/api/mcp`
+- Transport: Streamable HTTP, stateless
+- An unauthenticated `initialize` or `tools/list` returns `401`. This is expected: the client has to sign in or send an API key.
+
+## Authentication
+
+**Sign in (OAuth 2.1).** Clients that support MCP authorization only need the URL. They open a Postgale sign-in and consent page in the browser and refresh their access on their own.
+
+- Scope `mcp` (plus `offline_access`), bearer token in the `Authorization` header
+- PKCE (S256), dynamic client registration (`/oauth/register`) and Client ID Metadata Documents (CIMD)
+- Grants: `authorization_code` and `refresh_token`
+- On the consent page you pick the workspace the app may use. Tick **Hold posts from this app for approval** to send everything it creates to the approval queue.
+- Connected apps are listed, and can be revoked, under **Dashboard → Connected apps**.
+- OAuth tokens work on the MCP server only, not on the REST API.
+
+**API key.** Send `Authorization: Bearer sk_…` with a key from **Dashboard → API keys**. A key acts for one organization (workspace), can be revoked, and can be read-only or limited to some accounts.
+
+**Rate limit.** Shared with the REST API: by default 60 requests per minute per key or connected app.
+
+## Human approval queue
+
+- Approval is on by default for new organizations. A person sets it per workspace, account, API key or AI app.
+- While approval applies, new posts are held as `pending_approval`. Comment replies, moderation, DMs, edits to live posts, WhatsApp sends and other writes queue as actions.
+- Only an owner or admin can approve, edit or reject, in **Dashboard → Approvals**. The MCP server has no approve tool, and API keys get `403` on the approve endpoint.
+- Direct TikTok posts from an agent always wait for a person.
+- Every MCP write is recorded in the audit log. Signed webhooks report `post.published`, `post.failed` and `action.*` events.
+- Social network tokens are stored encrypted. The agent never sees passwords.
+
+## Supported networks
+
+| Network | Notes |
+|---|---|
+| Instagram | Professional accounts |
+| Facebook Pages | Also used for Meta Ads |
+| Threads | |
+| TikTok | TikTok Business accounts only. Videos are always public; photo posts use a privacy level the account allows. |
+| LinkedIn | Personal profiles. Company Pages coming soon; comments and analytics pending LinkedIn approval. |
+| WhatsApp Business | Messaging, not posts |
+| Telegram | |
+| Discord | |
+| Bluesky | |
+| Mastodon | |
+| X (Twitter) | Coming soon, cannot be connected yet |
+| YouTube, Pinterest | Not supported |
+
+## Connect your client
+
+Create an account first: https://postgale.com/signup
+
+### Claude (claude.ai and Claude Desktop)
+
+Settings → Connectors → **Add custom connector**, paste `https://postgale.com/mcp`, then **Connect**. This works in claude.ai, Claude Desktop and mobile. Guide: https://postgale.com/guides/claude
+
+To use an API key in Claude Desktop instead, go through the `mcp-remote` bridge. Keep the key in the environment so it is not split on the space. `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "postgale": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://postgale.com/mcp", "--header", "Authorization:${POSTGALE_AUTH}"],
+      "env": { "POSTGALE_AUTH": "Bearer sk_…" }
+    }
+  }
+}
+```
+
+### ChatGPT
+
+Settings → Apps & Connectors → Advanced → **Developer mode**, then **Create** (or **Add connector**), paste `https://postgale.com/mcp` and choose OAuth authentication. Guide: https://postgale.com/guides/chatgpt
+
+### Cursor
+
+One click: [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=postgale&config=eyJ1cmwiOiJodHRwczovL3Bvc3RnYWxlLmNvbS9tY3AifQ%3D%3D)
+
+If the link does not open from your browser, paste this into the address bar:
+
+```
+cursor://anysphere.cursor-deeplink/mcp/install?name=postgale&config=eyJ1cmwiOiJodHRwczovL3Bvc3RnYWxlLmNvbS9tY3AifQ%3D%3D
+```
+
+Or add it to `mcp.json` with only the URL; Cursor shows a sign-in prompt:
+
+```json
+{
+  "mcpServers": {
+    "postgale": {
+      "url": "https://postgale.com/mcp"
+    }
+  }
+}
+```
+
+With an API key:
+
+```json
+{
+  "mcpServers": {
+    "postgale": {
+      "url": "https://postgale.com/mcp",
+      "headers": { "Authorization": "Bearer sk_…" }
+    }
+  }
+}
+```
+
+Guide: https://postgale.com/guides/cursor
+
+### VS Code
+
+`.vscode/mcp.json` with only the URL; VS Code shows a sign-in prompt:
+
+```json
+{
+  "servers": {
+    "postgale": {
+      "type": "http",
+      "url": "https://postgale.com/mcp"
+    }
+  }
+}
+```
+
+With an API key, add `"headers": { "Authorization": "Bearer sk_…" }` to the `postgale` entry. Guide: https://postgale.com/guides/vscode
+
+### Claude Code
+
+```bash
+claude mcp add --transport http postgale https://postgale.com/mcp
+```
+
+Then run `/mcp` in Claude Code and choose **Authenticate**. With an API key instead:
+
+```bash
+claude mcp add --transport http postgale https://postgale.com/mcp --header "Authorization: Bearer sk_…"
+```
+
+Docs: https://postgale.com/docs/mcp
+
+### Any other client
+
+Point the client at `https://postgale.com/mcp` (Streamable HTTP). If it supports MCP authorization, it will offer the sign-in. Otherwise send the header:
+
+```
+Authorization: Bearer sk_…
+```
+
+Guides for other clients, including Cline, Windsurf, Codex, n8n and Hermes: https://postgale.com/guides
+
+## Tools
+
+Postgale has 130 tools. Each declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes.
+
+**Default (core mode): 16 tools are listed**, so connecting does not load every schema into the agent's context.
+
+- 13 core tools: `get_api_key_info`, `list_accounts`, `get_account_health`, `connect_account`, `upload_media`, `list_media`, `validate_post`, `create_post`, `get_post`, `list_posts`, `list_platform_posts`, `get_analytics`, `list_actions`
+- 3 discovery tools for everything else: `search_tools` (find a tool by keywords or group), `describe_tool` (read its input schema and annotations), `call_tool` (run it)
+- Every tool can still be called directly by name, listed or not.
+
+**Full mode: all 130 tools are listed.** Use `https://postgale.com/mcp?mode=full` or send the header `X-Postgale-MCP-Mode: full`. The query parameter wins over the header.
+
+Read-only API keys and connected apps never see write tools.
+
+## REST API
+
+The MCP server exposes the same operations as the REST API.
+
+- Base URL: `https://postgale.com/api/v1`, with `Authorization: Bearer sk_…` (API keys only)
+- OpenAPI 3.1: https://postgale.com/api/v1/openapi.json
+- Reference: https://postgale.com/docs/api-reference
+
+## Pricing
+
+- 3-day free trial: up to 3 accounts, card required, nothing is charged for 3 days, cancel anytime.
+- Then US$5 a month for each connected social account (accounts 1–10) and US$3 for each account from the 11th, plus applicable taxes.
+- Graduated, in one monthly subscription. There is no free plan.
+
+Current pricing: https://postgale.com/pricing
+
+## Official MCP Registry
+
+Postgale is listed in the official MCP Registry as `com.postgale/mcp`, version `1.1.0`:
+https://registry.modelcontextprotocol.io/v0/servers?search=com.postgale/mcp
+
+[`server.json`](server.json) in this repository is identical to the one the product publishes.
+
+## Links
+
+- Website: https://postgale.com
+- MCP docs: https://postgale.com/docs/mcp
+- Sign up: https://postgale.com/signup
+- Client guides: https://postgale.com/guides
+- llms.txt: https://postgale.com/llms.txt
+- Privacy: https://postgale.com/privacy
+- Terms: https://postgale.com/terms
+- Support: manu@postgale.com
+
+## License
+
+The documentation in this repository is released under the MIT License, © 2026 Logic Minds LLC. Use of the Postgale service itself is governed by its [Terms](https://postgale.com/terms).
