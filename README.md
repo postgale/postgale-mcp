@@ -1,8 +1,25 @@
-<img src="logo.png" width="96" alt="Postgale">
+<p align="center">
+  <img src="logo.png" width="120" alt="Postgale">
+</p>
 
-# Postgale MCP
+<h1 align="center">Postgale MCP</h1>
 
-**Let AI agents publish and manage social media, with a human approval queue in front of anything that goes live.**
+<p align="center">
+
+**A hosted MCP server and REST API that lets AI agents publish and schedule social media posts, with a human approval queue in front of anything that goes live.**
+
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.postgale/mcp"><img src="https://img.shields.io/badge/MCP%20Registry-com.postgale%2Fmcp-blue" alt="MCP Registry: com.postgale/mcp"></a>
+</p>
+
+<p align="center">
+  <a href="https://postgale.com/docs/mcp">Docs</a> ·
+  <a href="https://postgale.com">Website</a> ·
+  <a href="https://postgale.com/signup">Sign up</a>
+</p>
 
 Postgale is a hosted MCP server and REST API operated by Logic Minds LLC. There is nothing to install or run: connect your MCP client to the hosted endpoint. This repository contains documentation and the registry `server.json` only, no code.
 
@@ -48,14 +65,12 @@ https://postgale.com/mcp
 | Facebook Pages | Also used for Meta Ads |
 | Threads | |
 | TikTok | TikTok Business accounts only. Videos are always public; photo posts use a privacy level the account allows. |
-| LinkedIn | Personal profiles. Company Pages coming soon; comments and analytics pending LinkedIn approval. |
+| LinkedIn | Personal profiles. Company Pages coming soon; some features pending LinkedIn approval. |
 | WhatsApp Business | Messaging, not posts |
 | Telegram | |
 | Discord | |
 | Bluesky | |
 | Mastodon | |
-| X (Twitter) | Coming soon, cannot be connected yet |
-| YouTube, Pinterest | Not supported |
 
 ## Connect your client
 
