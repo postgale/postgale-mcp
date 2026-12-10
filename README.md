@@ -21,7 +21,7 @@
   <a href="https://postgale.com/docs/mcp">Docs</a> · <a href="https://postgale.com">Website</a> · <a href="https://postgale.com/signup">Sign up</a>
 </p>
 
-Postgale is the social media MCP server and API for AI agents. It is hosted by Logic Minds LLC, so there is nothing to install or run: connect your MCP client to the hosted endpoint. You choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps. New workspaces start with it on. This repository contains documentation and the registry `server.json` only, no code.
+Postgale is the social media MCP server and API for AI agents. It is hosted by Logic Minds LLC, so there is nothing to install or run: connect your MCP client to the hosted endpoint. This repository contains documentation and the registry `server.json` only, no code.
 
 ## Endpoint and transport
 
@@ -40,7 +40,7 @@ https://postgale.com/mcp
 - Scope `mcp` (plus `offline_access`), bearer token in the `Authorization` header
 - PKCE (S256), dynamic client registration (`/oauth/register`) and Client ID Metadata Documents (CIMD)
 - Grants: `authorization_code` and `refresh_token`
-- On the consent page you pick the workspace the app may use. Tick **Hold posts from this app for approval** to send everything it creates to the approval queue.
+- On the consent page you pick the workspace the app may use. Tick **Hold posts from this app for approval** to require human review for everything it creates.
 - Connected apps are listed, and can be revoked, under **Dashboard → Connected apps**.
 - OAuth tokens work on the MCP server only, not on the REST API.
 
