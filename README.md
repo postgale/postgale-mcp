@@ -50,7 +50,7 @@ https://postgale.com/mcp
 
 ## Human approval queue
 
-- Approval is on by default for new organizations. A person sets it per workspace, account, API key or AI app.
+- You choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps. New workspaces start with it on.
 - While approval applies, new posts are held as `pending_approval`. Comment replies, moderation, DMs, edits to live posts, WhatsApp sends and other writes queue as actions.
 - Only an owner or admin can approve, edit or reject, in **Dashboard → Approvals**. The MCP server has no approve tool, and API keys get `403` on the approve endpoint.
 - Direct TikTok posts from an agent always wait for a person.
