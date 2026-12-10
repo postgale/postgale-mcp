@@ -166,6 +166,33 @@ claude mcp add --transport http postgale https://postgale.com/mcp --header "Auth
 
 Docs: https://postgale.com/docs/mcp
 
+### Cline
+
+Create an API key in **Dashboard → API keys** at https://postgale.com, then add this to `cline_mcp_settings.json` (in the extension: MCP Servers → Configure → **Configure MCP Servers**; in Cline CLI: `~/.cline/data/settings/cline_mcp_settings.json`):
+
+```json
+{
+  "mcpServers": {
+    "postgale": {
+      "type": "streamableHttp",
+      "url": "https://postgale.com/mcp",
+      "headers": { "Authorization": "Bearer sk_…" },
+      "disabled": false
+    }
+  }
+}
+```
+
+`"type": "streamableHttp"` is **required**. Without it Cline falls back to the legacy SSE transport and the server answers `405`.
+
+With Cline CLI:
+
+```bash
+cline mcp add postgale --transport streamableHttp --header "Authorization: Bearer sk_…" --yes https://postgale.com/mcp
+```
+
+Install steps written for agents: [llms-install.md](llms-install.md)
+
 ### Any other client
 
 Point the client at `https://postgale.com/mcp` (Streamable HTTP). If it supports MCP authorization, it will offer the sign-in. Otherwise send the header:
