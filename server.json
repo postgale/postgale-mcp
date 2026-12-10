@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.postgale/mcp",
   "title": "Postgale",
-  "description": "Lets AI agents post to Instagram, TikTok, Threads and more, with a human approval queue.",
+  "description": "Publish and schedule social posts from AI agents, with human review where you choose.",
   "websiteUrl": "https://postgale.com/docs/mcp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "remotes": [
     {
       "type": "streamable-http",

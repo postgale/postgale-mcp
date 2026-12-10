@@ -21,7 +21,7 @@
   <a href="https://postgale.com/docs/mcp">Docs</a> · <a href="https://postgale.com">Website</a> · <a href="https://postgale.com/signup">Sign up</a>
 </p>
 
-Postgale is the social media MCP server and API for AI agents. It is hosted by Logic Minds LLC, so there is nothing to install or run: connect your MCP client to the hosted endpoint, and a human approval queue lets you choose what needs a review before it goes live. This repository contains documentation and the registry `server.json` only, no code.
+Postgale is the social media MCP server and API for AI agents. It is hosted by Logic Minds LLC, so there is nothing to install or run: connect your MCP client to the hosted endpoint. You choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps. New workspaces start with it on. This repository contains documentation and the registry `server.json` only, no code.
 
 ## Endpoint and transport
 
@@ -48,7 +48,7 @@ https://postgale.com/mcp
 
 **Rate limit.** Shared with the REST API: by default 60 requests per minute per key or connected app.
 
-## Human approval queue
+## Human review where you choose
 
 - You choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps. New workspaces start with it on.
 - While approval applies, new posts are held as `pending_approval`. Comment replies, moderation, DMs, edits to live posts, WhatsApp sends and other writes queue as actions.
