@@ -1,27 +1,27 @@
 <p align="center">
-  <img src="logo.png" width="120" alt="Postgale">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/postgale-lockup-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/postgale-lockup-light.png">
+    <img src="assets/postgale-lockup-light.png" width="360" alt="Postgale">
+  </picture>
 </p>
 
-<h1 align="center">Postgale MCP</h1>
+<h3 align="center">Connect your AI agent to your social media</h3>
 
 <p align="center">
-
-**A hosted MCP server and REST API that lets AI agents publish and schedule social media posts, with a human approval queue in front of anything that goes live.**
-
-</p>
-
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
-  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.postgale/mcp"><img src="https://img.shields.io/badge/MCP%20Registry-com.postgale%2Fmcp-blue" alt="MCP Registry: com.postgale/mcp"></a>
+  Let ChatGPT, Claude or your own agent post and schedule on Instagram, TikTok, LinkedIn and more via MCP or REST API. You choose what needs a review.
 </p>
 
 <p align="center">
-  <a href="https://postgale.com/docs/mcp">Docs</a> ·
-  <a href="https://postgale.com">Website</a> ·
-  <a href="https://postgale.com/signup">Sign up</a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2E5A10" alt="License: MIT"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.postgale/mcp"><img src="https://img.shields.io/badge/MCP%20Registry-com.postgale%2Fmcp-C4F77E?labelColor=2E5A10" alt="MCP Registry: com.postgale/mcp"></a>
 </p>
 
-Postgale is a hosted MCP server and REST API operated by Logic Minds LLC. There is nothing to install or run: connect your MCP client to the hosted endpoint. This repository contains documentation and the registry `server.json` only, no code.
+<p align="center">
+  <a href="https://postgale.com/docs/mcp">Docs</a> · <a href="https://postgale.com">Website</a> · <a href="https://postgale.com/signup">Sign up</a>
+</p>
+
+Postgale is the social media MCP server and API for AI agents. It is hosted by Logic Minds LLC, so there is nothing to install or run: connect your MCP client to the hosted endpoint, and a human approval queue lets you choose what needs a review before it goes live. This repository contains documentation and the registry `server.json` only, no code.
 
 ## Endpoint and transport
 
