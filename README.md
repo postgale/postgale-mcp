@@ -193,6 +193,15 @@ cline mcp add postgale --transport streamableHttp --header "Authorization: Beare
 
 Install steps written for agents: [llms-install.md](llms-install.md)
 
+### OpenClaw
+
+```bash
+openclaw mcp set postgale '{"url":"https://postgale.com/mcp","transport":"streamable-http","auth":"oauth"}'
+openclaw mcp login postgale
+```
+
+`login` prints a Postgale sign-in link; approve it in the browser. On a server without a browser, use an API key instead: `openclaw mcp set postgale '{"url":"https://postgale.com/mcp","transport":"streamable-http","headers":{"Authorization":"Bearer sk_…"}}'`. Guide: https://postgale.com/guides/openclaw
+
 ### Any other client
 
 Point the client at `https://postgale.com/mcp` (Streamable HTTP). If it supports MCP authorization, it will offer the sign-in. Otherwise send the header:
@@ -202,6 +211,17 @@ Authorization: Bearer sk_…
 ```
 
 Guides for other clients, including Cline, Windsurf, Codex, n8n and Hermes: https://postgale.com/guides
+
+## Agent skill
+
+[`skills/postgale/SKILL.md`](skills/postgale/SKILL.md) is an [Agent Skill](https://agentskills.io) that teaches an agent how to use the Postgale tools safely: check the connection, pick the right account, validate, confirm with the user before publishing, and report posts waiting for approval. It works in any client that reads skills.
+
+```bash
+npx skills add postgale/postgale-mcp          # Claude Code, Cursor, Codex and other agents
+clawhub install postgale                      # OpenClaw
+```
+
+The skill uses the MCP server above; add the server to your client first.
 
 ## Tools
 
