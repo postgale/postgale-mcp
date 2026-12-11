@@ -1,0 +1,60 @@
+---
+name: postgale
+description: >-
+  Publish and schedule social media posts through Postgale's hosted MCP server,
+  with human review where the workspace requires it. Use when the user mentions
+  Postgale, or asks to post, schedule or cross-post text, photos or videos to
+  Instagram, Facebook Pages, Threads, TikTok, LinkedIn, Bluesky, Mastodon,
+  Telegram or Discord, send a WhatsApp Business message, connect a social
+  account, or check whether a post is waiting for approval, published or failed.
+---
+
+# Postgale
+
+Use the Postgale MCP tools (server `postgale`). Each tool's current schema defines the accepted fields and per-network options; read it instead of guessing parameter names.
+
+By default the server lists 16 tools: 13 core tools for accounts, media, posts and queued actions (such as `list_accounts`, `connect_account`, `upload_media`, `validate_post`, `create_post`, `get_post` and `list_actions`), plus `search_tools`, `describe_tool` and `call_tool` for everything else. To find a tool that is not listed (comment replies, WhatsApp messages, webhooks and more), call `search_tools`, read it with `describe_tool`, and run it with `call_tool`.
+
+## 1. Check the connection
+
+Call `list_accounts` first.
+
+- **The tools are missing or the call fails with 401 / "requires sign-in"**: Postgale is not signed in yet. Do not retry. Ask the user to run this once and finish the sign-in in the browser, then start a new session:
+
+  ```bash
+  hermes mcp login postgale
+  ```
+
+  On the consent page they pick the workspace Hermes may use. On a headless host they can use SSH port forwarding for the callback, as described in Hermes's OAuth docs.
+- **No Postgale account yet**: they can create one at https://postgale.com/signup. There is a 3-day free trial (card required, nothing charged for 3 days, up to 3 accounts), then US$5 per connected account per month for accounts 1 to 10 and US$3 from the 11th, plus taxes. There is no free plan.
+
+## 2. Pick the account
+
+- Never invent an account. With one connected account for the network, use it. With several, ask which one before anything that writes.
+- If the network the user wants is not connected, or the account shows `status: needs_reconnect` (in `list_accounts` or `get_account_health`, which also reports `tokenValid: false`, `lastError` and `recommendations`), call `connect_account`, give the user the `authUrl` it returns (valid for 10 minutes), ask them to say when they are done, and call `list_accounts` again. To reconnect an existing account pass its `accountId`. Do not publish to an account that is not connected.
+- Exceptions: Telegram returns a one-time code (valid 15 minutes) instead of a link, which a chat admin sends as `/connect <code>` after adding the bot as admin; Mastodon needs the server's domain as `instance`; Bluesky has no link and needs the handle and an app password (never the account password), so prefer sending the user to Dashboard → Accounts.
+
+## 3. Publish safely
+
+Publishing is a public action on the user's own accounts.
+
+1. Prepare the exact text per network, the media, the target accounts and the time (now or a scheduled time).
+2. Run `validate_post` and fix what it reports.
+3. Show that plan to the user and create the post only after they confirm, unless they already approved those exact details.
+4. For media, use a public HTTPS URL or `upload_media`, then call `create_post`. Without `publishNow` or `scheduledFor` it saves a draft; `publishNow` publishes live right away. TikTok direct posts always wait for a person in the dashboard.
+5. Read the result with `get_post` and report each account's status separately. Post statuses are `draft`, `scheduled`, `pending_approval`, `queued`, `publishing`, `published`, `partial`, `failed`, `rejected` and `deleted`; each account's own status is `pending`, `publishing`, `published`, `failed` or `deleted`:
+   - `pending_approval`: the workspace requires a human review. Tell the user it is waiting in **Dashboard → Approvals** at https://postgale.com/dashboard/approvals. You cannot approve it: the MCP server has no approve tool. Do not try to work around the review.
+   - `published`: give the post URL when there is one.
+   - `failed` or `partial`: give the error of each account that failed. A partial failure is not a success.
+
+After a timeout, check `get_post` or `list_posts` before retrying, so the same post is not created twice.
+
+## 4. Other work
+
+- Comment replies, moderation, direct messages, edits to live posts and WhatsApp sends are visible to other people. Confirm the exact text and target first. While approval applies, they queue as actions; `list_actions` shows what is waiting.
+- Anything that deletes data or disconnects an account needs the user's explicit confirmation of that exact action.
+
+## Errors
+
+- Summarize errors by their message. Never print tokens or API keys.
+- A 429 means a rate limit was reached (by default 60 requests per minute per connection). Wait the number of seconds in `Retry-After` before retrying. The publishing caps (`velocity_limited`, `daily_post_cap_reached`) also answer 429 with `Retry-After`.
