@@ -20,7 +20,7 @@ hermes plugins enable postgale
 hermes mcp login postgale                # opens the Postgale sign-in in your browser
 ```
 
-On the consent page, pick the workspace Hermes may use. Tick **Hold posts from this app for approval** if you want everything Hermes creates to wait for a person. Start a new Hermes session after signing in.
+On the consent page, pick the workspace Hermes may use. **Hold posts from this app for approval** is ticked by default, so everything Hermes creates waits for a person; untick it only if you want Hermes to publish without that review (members who are not owners or admins are always held). Start a new Hermes session after signing in.
 
 Try it: *"List my connected Postgale accounts"* (read-only), then *"Draft a LinkedIn post about our launch and schedule it for tomorrow at 9am"*.
 
@@ -43,7 +43,7 @@ Put `POSTGALE_API_KEY` in your Hermes profile's `.env`. A `config.yaml` entry wi
 
 - The package marks the server untrusted, so Hermes asks before each Postgale tool call (Once, Session or Always) and refuses them in unattended runs such as cron or a gateway with nobody to answer.
 - Postgale's own review applies on top of that, on Postgale's side. While approval applies, new posts are held as `pending_approval`, and comment replies, moderation, DMs, edits to live posts, WhatsApp sends and other writes queue as actions.
-- Only an owner or admin can approve, edit or reject, in **Dashboard → Approvals**. The MCP server has no approve tool, and API keys get `403` on the approve endpoint.
+- Only an owner or admin can approve, edit or reject, in **Dashboard → Approvals**. The MCP server has no approve tool, and the approve endpoint answers `403` to API keys and connected apps.
 
 ## Other agents
 
