@@ -200,7 +200,7 @@ openclaw mcp set postgale '{"url":"https://postgale.com/mcp","transport":"stream
 openclaw mcp login postgale
 ```
 
-`login` prints a Postgale sign-in link; approve it in the browser. On a server without a browser, use an API key instead: `openclaw mcp set postgale '{"url":"https://postgale.com/mcp","transport":"streamable-http","headers":{"Authorization":"Bearer sk_…"}}'`. Guide: https://postgale.com/guides/openclaw
+`login` prints a Postgale sign-in link; approve it in the browser. On a server without a browser, use an API key instead, read from the `POSTGALE_API_KEY` environment variable so the key does not land in your shell history: `openclaw mcp set postgale '{"url":"https://postgale.com/mcp","transport":"streamable-http","headers":{"Authorization":"Bearer '"$POSTGALE_API_KEY"'"}}'`. Guide: https://postgale.com/guides/openclaw
 
 ### Any other client
 
