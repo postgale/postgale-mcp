@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "postgale",
+  "version": "1.1.0",
+  "description": "Publish and schedule social posts from Hermes through Postgale's hosted MCP server (OAuth sign-in): Instagram, Facebook Pages, Threads, TikTok, LinkedIn, Bluesky, Mastodon, Telegram and Discord, plus WhatsApp Business messages. You choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps. New workspaces start with it on.",
+  "author": {
+    "name": "Logic Minds LLC",
+    "email": "manu@postgale.com",
+    "url": "https://postgale.com"
+  },
+  "homepage": "https://postgale.com/guides/hermes",
+  "repository": "https://github.com/postgale/postgale-mcp",
+  "license": "MIT",
+  "keywords": [
+    "postgale",
+    "social-media",
+    "publishing",
+    "scheduling",
+    "human-in-the-loop",
+    "approval",
+    "instagram",
+    "facebook",
+    "threads",
+    "tiktok",
+    "linkedin",
+    "bluesky",
+    "mastodon",
+    "telegram",
+    "discord",
+    "whatsapp",
+    "mcp",
+    "hermes-agent"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "postgale": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
