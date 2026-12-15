@@ -1,5 +1,4 @@
-![Postgale](assets/postgale-lockup-light.png#gh-light-mode-only)
-![Postgale](assets/postgale-lockup-dark.png#gh-dark-mode-only)
+<h1 align="center">Postgale</h1>
 
 <h3 align="center">Connect your AI agent to your social media</h3>
 
@@ -20,18 +19,25 @@ Postgale is the social media MCP server and API for AI agents. It is hosted by L
 
 ## What the tools can do
 
-Postgale's MCP tools act on the social accounts you connect. Many of them send, publish, delete or change access, in your name. In plain words:
+Postgale's MCP tools act on the social accounts you connect, in your name. Many of them publish, send, delete or change access. This is every tool the server offers in full mode (123 tools). A tool that does several things is listed under each kind of action it can take.
 
-- **Publish and schedule posts.** Create, schedule and publish posts right away (`create_post`, `publish_post`, `retry_post`, `bulk_upload_posts`), and pin or unpin a published Facebook post (`pin_post`).
-- **Edit or delete posts.** Replace the text of a post that is not published yet (`update_post`), delete a post from Postgale (`delete_post`), and edit or delete a live post where the network allows it (`manage_published_post`: edit on Facebook, Telegram and Discord; delete on Facebook, Threads, Telegram, Discord, Bluesky and Mastodon).
-- **Send messages.** Send live direct messages on Instagram, Messenger, WhatsApp, Telegram and Bluesky (`send_message`, `start_conversation`), WhatsApp Business messages, templates and Flows (`whatsapp_send_message`, `whatsapp_send_flow`), WhatsApp template broadcasts to many contacts at once (`broadcasts`) and Discord DMs from the bot (`discord_send_dm`). Edit, delete or react to messages (`manage_message`), mark them read and show a typing indicator.
-- **Reply to, moderate or delete comments.** Publish replies to comments, mentions and Facebook Page reviews (`reply_to_comment`, `reply_to_mention`, `reply_to_review`), hide, delete or pin comments (`moderate_comment`), like posts, and repost, bookmark or follow on Bluesky and Mastodon (`like_post`, `social_engagement`).
-- **Upload or delete media.** `upload_media`, `delete_media` and `whatsapp_upload_media`.
-- **Connect accounts and change access.** Start and finish connecting accounts (`connect_account`, `select_connection`, `whatsapp_connect_number`, `discord_connect_channel`). On Discord, create, edit and delete server roles and give or remove a member's role (`discord_roles`), and delete any message (`discord_message`). On WhatsApp, block or unblock users (`whatsapp_block_users`) and create, change or delete groups and their participants (`whatsapp_groups`). On Instagram and Messenger, accept message requests or hand a conversation over (`meta_conversation_action`).
-- **Change settings and stored data.** Profiles and account groups, contacts (create, import, update, delete), webhooks (create, delete, redeliver), WhatsApp templates (submit, edit, delete), WhatsApp business profile, automation, calling and commerce settings, Instagram and Messenger DM menus, Telegram bot commands, Discord channel settings and scheduled events, TikTok Spark Ads authorization codes, click-to-WhatsApp conversion events sent to Meta, and Postgale's stored copy of a conversation (`delete_conversation`).
-- **Payments.** No tool takes a payment, charges a card or changes your plan: billing is done by a person in the Postgale dashboard. Meta may charge your WhatsApp Business Account for template messages and broadcasts. The X tools are marked coming soon; when they apply, X actions are paid from the workspace's prepaid X credit, which `get_credits` only reads.
-- **API keys and approval.** No tool creates, revokes or changes API keys, disconnects accounts, approves anything or changes approval settings. A person does that in the dashboard.
-- **Read only.** The `list_`, `get_` and analytics tools only read.
+**Publish, schedule or send.** These put posts, replies or messages live, now or at a scheduled time: `create_post`, `publish_post`, `retry_post`, `bulk_upload_posts`, `reply_to_comment`, `reply_to_mention`, `reply_to_review`, `send_message`, `start_conversation`, `whatsapp_send_message`, `whatsapp_send_flow`, `broadcasts`, `discord_send_dm`, `send_typing`.
+
+**Edit or manage published content.** These change posts, comments and messages that already exist, or act on them (pin, like, repost, follow, hide, hand over a conversation): `update_post`, `manage_published_post`, `pin_post`, `moderate_comment`, `like_post`, `social_engagement`, `x_engagement`, `manage_message`, `mark_conversation_read`, `whatsapp_mark_read`, `discord_pins`, `discord_message`, `meta_conversation_action`, `tiktok_business_ad_authorization`. `x_engagement` is marked coming soon.
+
+**Delete, remove or block.** These delete posts (on the network where it allows it, or Postgale's record), comments, messages, media, webhooks, stored conversations, WhatsApp templates, Discord messages, roles and events, WhatsApp groups and participants, contacts, profiles and account groups, cancel broadcasts, or block WhatsApp users: `delete_post`, `delete_media`, `delete_webhook`, `delete_conversation`, `whatsapp_delete_template`, `whatsapp_manage_templates`, `whatsapp_block_users`, `manage_published_post`, `moderate_comment`, `manage_message`, `discord_message`, `discord_roles`, `discord_events`, `whatsapp_groups`, `contacts`, `manage_profiles`, `manage_account_groups`, `broadcasts`, `telegram_bot_commands`, `tiktok_business_ad_authorization`.
+
+**Change accounts, access and settings.**
+
+- Accounts and connections: `connect_account`, `select_connection`, `whatsapp_connect_number`, `whatsapp_register_number`, `discord_connect_channel`, `update_account`, `linkedin_organizations`, `manage_profiles`, `manage_account_groups`. No tool disconnects an account; a person does that in the dashboard.
+- Workspace, approval and webhooks: `update_workspace_settings`, `create_webhook`, `webhook_deliveries`. `update_workspace_settings` can only turn approval or the automated-message notice on; turning them off returns a link for an owner or admin. `create_webhook` returns the signing secret once. No tool creates, revokes or changes API keys or connected apps, and no tool approves.
+- Network settings: `bluesky_settings`, `telegram_bot_commands`, `meta_account_settings`, `discord_settings`, `discord_roles`, `discord_events`, `whatsapp_business_profile`, `whatsapp_automation`, `whatsapp_groups`, `whatsapp_calling`, `whatsapp_commerce`, `whatsapp_conversions`, `whatsapp_sandbox`. These change Discord roles and events, WhatsApp groups, business profile, automation, calling and commerce settings, Instagram and Messenger DM menus, Telegram bot commands and Bluesky languages, and send click-to-WhatsApp conversion events to Meta.
+- Media, templates, flows and contacts: `upload_media`, `whatsapp_upload_media`, `whatsapp_create_template`, `whatsapp_manage_templates`, `whatsapp_flows`, `contacts`.
+- Sync stored data from the networks: `sync_external_posts`, `sync_conversations`, `tiktok_business_insights`, `tiktok_business_check_permissions`.
+
+**Billing and payments.** `get_billing`, `get_billing_link`, `get_credits` only read: the plan and trial, a link for the person to open to pay, add an account or cancel, and the prepaid X credit. No tool takes a payment, charges a card or changes the plan. Meta may charge your WhatsApp Business Account for template messages and broadcasts.
+
+**Read only.** These only read: `get_status`, `wait_for_connection`, `get_workspace_settings`, `get_api_key_info`, `list_content_rules`, `list_accounts`, `get_account_health`, `get_analytics_report`, `list_media`, `get_media`, `list_posts`, `list_actions`, `get_action`, `get_post`, `validate_post`, `list_post_comments`, `list_comments`, `list_platform_posts`, `get_analytics`, `list_mentions`, `social_connections`, `social_search`, `list_inbox_mentions`, `list_inbound_events`, `list_conversations`, `get_conversation_messages`, `x_search_posts`, `x_lookup`, `search_conversations`, `get_message_attachment`, `whatsapp_get_phone_number`, `whatsapp_list_templates`, `whatsapp_get_template`, `whatsapp_get_media`, `discord_members`, `whatsapp_insights`, `tiktok_get_creator_info`, `tiktok_business_get_settings`, `tiktok_business_get_profile`, `tiktok_business_list_videos`, `tiktok_business_search_hashtags`, `tiktok_business_list_music`, `tiktok_business_search_locations`, `tiktok_get_profile`, `tiktok_list_videos`, `instagram_lookup`, `facebook_page_data`, `list_reviews`, `linkedin_resolve_mention`, `linkedin_analytics`, `list_webhooks`. `x_search_posts` and `x_lookup` are marked coming soon.
 
 Read-only API keys and connected apps never see the write tools, and calling one by name returns `403 read_only_key`. A key or app limited to some accounts can only act on those accounts.
 
@@ -248,15 +254,19 @@ The skill uses the MCP server above; add the server to your client first.
 
 ## Tools
 
-Postgale has 130 tools. Each declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes.
+Postgale's server has 123 tools. [What the tools can do](#what-the-tools-can-do) lists every one of them by kind of action. Each declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes.
 
-**Default (core mode): 16 tools are listed**, so connecting does not load every schema into the agent's context.
+**Default (core mode): 17 tools are listed**, so connecting does not load every schema into the agent's context.
 
-- 13 core tools: `get_api_key_info`, `list_accounts`, `get_account_health`, `connect_account`, `upload_media`, `list_media`, `validate_post`, `create_post`, `get_post`, `list_posts`, `list_platform_posts`, `get_analytics`, `list_actions`
+- 14 core tools: `get_status`, `get_api_key_info`, `list_accounts`, `connect_account`, `get_account_health`, `list_media`, `upload_media`, `list_posts`, `list_actions`, `get_post`, `create_post`, `validate_post`, `list_platform_posts`, `get_analytics`
 - 3 discovery tools for everything else: `search_tools` (find a tool by keywords or group), `describe_tool` (read its input schema and annotations), `call_tool` (run it)
 - Every tool can still be called directly by name, listed or not.
 
-**Full mode: all 130 tools are listed.** Use `https://postgale.com/mcp?mode=full` or send the header `X-Postgale-MCP-Mode: full`. The query parameter wins over the header.
+**Full mode: all 123 tools are listed.** Use `https://postgale.com/mcp?mode=full` or send the header `X-Postgale-MCP-Mode: full`. The query parameter wins over the header.
+
+**Connector directories (apps mode): 113 tools are listed.** Clients that publish Postgale as a reviewed app, such as the Claude connectors directory and ChatGPT apps, get one tool per operation and no discovery tools. They do not get `list_post_comments` (the same operation as `list_comments`), `get_billing`, `get_billing_link`, `get_credits`, `discord_members`, `social_connections`, `whatsapp_calling`, `whatsapp_connect_number`, `whatsapp_get_media` or `whatsapp_register_number`, and those tools cannot be called there.
+
+The six agent tools (`get_status`, `get_billing`, `get_billing_link`, `wait_for_connection`, `get_workspace_settings` and `update_workspace_settings`) were turned on in December 2026. Before that, full mode listed 117 tools and apps mode 109.
 
 Read-only API keys and connected apps never see write tools.
 
