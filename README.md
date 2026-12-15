@@ -50,7 +50,7 @@ https://postgale.com/mcp
 
 ## Human review where you choose
 
-- You choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps. New workspaces start with it on.
+- You choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps.
 - While approval applies, new posts are held as `pending_approval`. Comment replies, moderation, DMs, edits to live posts, WhatsApp sends and other writes queue as actions.
 - Only an owner or admin can approve, edit or reject, in **Dashboard → Approvals**. The MCP server has no approve tool, and API keys get `403` on the approve endpoint.
 - Direct TikTok posts from an agent always wait for a person.
@@ -247,7 +247,7 @@ The MCP server exposes the same operations as the REST API.
 
 ## Pricing
 
-- 3-day free trial: up to 3 accounts, card required, nothing is charged for 3 days, cancel anytime.
+- 7-day free trial, no card needed: one account and 10 of each action (posts, messages, replies and comments). Nothing is charged until you add a card.
 - Then US$5 a month for each connected social account (accounts 1–10) and US$3 for each account from the 11th, plus applicable taxes.
 - Graduated, in one monthly subscription. There is no free plan.
 
@@ -255,7 +255,7 @@ Current pricing: https://postgale.com/pricing
 
 ## Official MCP Registry
 
-Postgale is listed in the official MCP Registry as `com.postgale/mcp`, version `1.1.0`:
+Postgale is listed in the official MCP Registry as `com.postgale/mcp`, version `1.1.1`:
 https://registry.modelcontextprotocol.io/v0/servers?search=com.postgale/mcp
 
 [`server.json`](server.json) in this repository is identical to the one the product publishes.

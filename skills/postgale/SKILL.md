@@ -34,7 +34,7 @@ Call `list_accounts` first.
   - **Claude Code**: `claude mcp add --transport http postgale https://postgale.com/mcp`, then `/mcp` to sign in.
   - **Any other client**: add a remote MCP server with the URL `https://postgale.com/mcp`. Clients that support MCP OAuth only need the URL; otherwise send the header `Authorization: Bearer <key>` with a key from Dashboard → API keys, read from an environment variable such as `POSTGALE_API_KEY`. Setup guides: https://postgale.com/guides
 - **The call fails with 401 / "requires sign-in"**: Postgale is not signed in yet. Do not retry. Ask the user to complete the client's MCP sign-in (for example `openclaw mcp login postgale`), then try again.
-- **No Postgale account yet**: they can create one at https://postgale.com/signup. There is a 3-day free trial (card required, nothing charged for 3 days, up to 3 accounts), then US$5 per connected account per month for accounts 1 to 10 and US$3 from the 11th, plus taxes. There is no free plan.
+- **No Postgale account yet**: they can create one at https://postgale.com/signup. There is a 7-day free trial, no card needed (one account and 10 of each action), then US$5 per connected account per month for accounts 1 to 10 and US$3 from the 11th, plus taxes. There is no free plan.
 
 On the sign-in consent page the user picks the workspace the agent may use. For an agent that runs unattended (on a schedule or from a chat app), suggest keeping **Hold posts from this app for approval** ticked, or turning approval on for its API key. `get_api_key_info` shows which approval policy applies.
 

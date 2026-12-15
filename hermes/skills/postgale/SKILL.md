@@ -26,7 +26,7 @@ Call `list_accounts` first.
   ```
 
   On the consent page they pick the workspace Hermes may use. On a headless host they can use SSH port forwarding for the callback, as described in Hermes's OAuth docs. `get_api_key_info` shows which approval policy applies.
-- **No Postgale account yet**: they can create one at https://postgale.com/signup. There is a 3-day free trial (card required, nothing charged for 3 days, up to 3 accounts), then US$5 per connected account per month for accounts 1 to 10 and US$3 from the 11th, plus taxes. There is no free plan.
+- **No Postgale account yet**: they can create one at https://postgale.com/signup. There is a 7-day free trial, no card needed (one account and 10 of each action), then US$5 per connected account per month for accounts 1 to 10 and US$3 from the 11th, plus taxes. There is no free plan.
 
 ## 2. Pick the account
 
