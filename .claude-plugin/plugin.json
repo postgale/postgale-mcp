@@ -29,7 +29,7 @@
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "icon": "./assets/postgale-icon-1024.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://postgale.com/privacy",
   "supportUrl": "https://postgale.com/support"
 }

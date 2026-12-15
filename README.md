@@ -1,10 +1,5 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/postgale-lockup-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/postgale-lockup-light.png">
-    <img src="assets/postgale-lockup-light.png" width="360" alt="Postgale">
-  </picture>
-</p>
+![Postgale](assets/postgale-lockup-light.png#gh-light-mode-only)
+![Postgale](assets/postgale-lockup-dark.png#gh-dark-mode-only)
 
 <h3 align="center">Connect your AI agent to your social media</h3>
 
