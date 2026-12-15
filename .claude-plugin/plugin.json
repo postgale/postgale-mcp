@@ -1,5 +1,6 @@
 {
   "name": "postgale",
+  "version": "1.1.2",
   "description": "Hosted MCP server that lets AI agents publish, schedule and delete social posts and send messages, with optional human approval (off by default).",
   "author": {
     "name": "Logic Minds LLC",
