@@ -164,6 +164,15 @@ Then run `/mcp` in Claude Code and choose **Authenticate**. With an API key inst
 claude mcp add --transport http postgale https://postgale.com/mcp --header "Authorization: Bearer sk_…"
 ```
 
+Or install it as a Claude Code plugin (MCP server plus the Postgale skill):
+
+```text
+/plugin marketplace add postgale/postgale-mcp
+/plugin install postgale@postgale
+```
+
+On Claude Code 2.1.275 or later, one step: `/plugin install postgale --marketplace postgale/postgale-mcp`. Then run `/mcp` and choose **Authenticate**.
+
 Docs: https://postgale.com/docs/mcp
 
 ### Cline
