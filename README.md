@@ -23,6 +23,25 @@
 
 Postgale is the social media MCP server and API for AI agents. It is hosted by Logic Minds LLC, so there is nothing to install or run: connect your MCP client to the hosted endpoint. This repository contains documentation and the registry `server.json` only, no code.
 
+## What the tools can do
+
+Postgale's MCP tools act on the social accounts you connect. Many of them send, publish, delete or change access, in your name. In plain words:
+
+- **Publish and schedule posts.** Create, schedule and publish posts right away (`create_post`, `publish_post`, `retry_post`, `bulk_upload_posts`), and pin or unpin a published Facebook post (`pin_post`).
+- **Edit or delete posts.** Replace the text of a post that is not published yet (`update_post`), delete a post from Postgale (`delete_post`), and edit or delete a live post where the network allows it (`manage_published_post`: edit on Facebook, Telegram and Discord; delete on Facebook, Threads, Telegram, Discord, Bluesky and Mastodon).
+- **Send messages.** Send live direct messages on Instagram, Messenger, WhatsApp, Telegram and Bluesky (`send_message`, `start_conversation`), WhatsApp Business messages, templates and Flows (`whatsapp_send_message`, `whatsapp_send_flow`), WhatsApp template broadcasts to many contacts at once (`broadcasts`) and Discord DMs from the bot (`discord_send_dm`). Edit, delete or react to messages (`manage_message`), mark them read and show a typing indicator.
+- **Reply to, moderate or delete comments.** Publish replies to comments, mentions and Facebook Page reviews (`reply_to_comment`, `reply_to_mention`, `reply_to_review`), hide, delete or pin comments (`moderate_comment`), like posts, and repost, bookmark or follow on Bluesky and Mastodon (`like_post`, `social_engagement`).
+- **Upload or delete media.** `upload_media`, `delete_media` and `whatsapp_upload_media`.
+- **Connect accounts and change access.** Start and finish connecting accounts (`connect_account`, `select_connection`, `whatsapp_connect_number`, `discord_connect_channel`). On Discord, create, edit and delete server roles and give or remove a member's role (`discord_roles`), and delete any message (`discord_message`). On WhatsApp, block or unblock users (`whatsapp_block_users`) and create, change or delete groups and their participants (`whatsapp_groups`). On Instagram and Messenger, accept message requests or hand a conversation over (`meta_conversation_action`).
+- **Change settings and stored data.** Profiles and account groups, contacts (create, import, update, delete), webhooks (create, delete, redeliver), WhatsApp templates (submit, edit, delete), WhatsApp business profile, automation, calling and commerce settings, Instagram and Messenger DM menus, Telegram bot commands, Discord channel settings and scheduled events, TikTok Spark Ads authorization codes, click-to-WhatsApp conversion events sent to Meta, and Postgale's stored copy of a conversation (`delete_conversation`).
+- **Payments.** No tool takes a payment, charges a card or changes your plan: billing is done by a person in the Postgale dashboard. Meta may charge your WhatsApp Business Account for template messages and broadcasts. The X tools are marked coming soon; when they apply, X actions are paid from the workspace's prepaid X credit, which `get_credits` only reads.
+- **API keys and approval.** No tool creates, revokes or changes API keys, disconnects accounts, approves anything or changes approval settings. A person does that in the dashboard.
+- **Read only.** The `list_`, `get_` and analytics tools only read.
+
+Read-only API keys and connected apps never see the write tools, and calling one by name returns `403 read_only_key`. A key or app limited to some accounts can only act on those accounts.
+
+Human approval can be required for the whole workspace, or only for specific accounts, API keys or AI apps. It is off by default for new workspaces, so until a person turns it on these tools act right away. While approval applies, posts and actions wait for an owner or admin in **Dashboard → Approvals** (see [Human review where you choose](#human-review-where-you-choose)). Direct TikTok posts from an agent always wait for a person.
+
 ## Endpoint and transport
 
 ```
