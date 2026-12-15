@@ -32,7 +32,7 @@ Call `list_accounts` first.
 
 - Never invent an account. With one connected account for the network, use it. With several, ask which one before anything that writes.
 - If the network the user wants is not connected, or the account shows `status: needs_reconnect` (`get_account_health` checks the token live and also reports `tokenValid: false`, `lastError` and `recommendations`, so it can flag an account that `list_accounts` still shows as `active`; its result is cached for up to 10 minutes unless called with `refresh: true`), call `connect_account`, give the user the `authUrl` it returns (valid for 10 minutes), ask them to say when they are done, and call `list_accounts` again. To reconnect an existing account pass its `accountId`. Do not publish to an account that is not connected.
-- Exceptions: Telegram returns a one-time code (valid 15 minutes) instead of a link, which a chat admin sends as `/connect <code>` after adding the bot as admin; Mastodon needs the server's domain as `instance`; Bluesky has no link and needs the handle and an app password (never the account password), so prefer sending the user to Dashboard → Accounts.
+- Exceptions: Telegram returns a one-time code (valid 15 minutes) instead of a link, which a chat admin sends as `/connect <code>` after adding the bot as admin; Mastodon needs the server's domain as `instance`; Bluesky has no link and the tool takes no passwords: it returns the Dashboard → Accounts link, where the owner enters the handle and a Bluesky app password (never the account password). Never ask the user to paste a password or token into the chat.
 
 ## 3. Publish safely
 
