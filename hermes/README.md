@@ -1,6 +1,6 @@
 # Postgale plugin for Hermes Agent
 
-The official [Postgale](https://postgale.com) plugin for [Hermes Agent](https://hermes-agent.nousresearch.com) and other clients that read [Agent Plugins](https://agent-plugins.org) packages. Publish and schedule posts to Instagram, Facebook Pages, Threads, TikTok, LinkedIn, Bluesky, Mastodon, Telegram and Discord, and send WhatsApp Business messages, through Postgale's hosted Model Context Protocol server.
+The [Postgale](https://postgale.com) plugin for [Hermes Agent](https://hermes-agent.nousresearch.com) and other clients that read [Agent Plugins](https://agent-plugins.org) packages. Publish and schedule posts to Instagram, Facebook Pages, Threads, TikTok, LinkedIn, Bluesky, Mastodon, Telegram and Discord, and send WhatsApp Business messages, through Postgale's hosted Model Context Protocol server.
 
 You choose what needs a human review. Approval is off by default for new workspaces; an owner or admin turns it on for the whole workspace, or requires it only for specific accounts, API keys or AI apps.
 

@@ -21,6 +21,14 @@ Postgale is the social media MCP server and API for AI agents. It is hosted by L
 
 Postgale's MCP tools act on the social accounts you connect, in your name. Many of them publish, send, delete or change settings, on the networks or in your Postgale workspace. Every tool declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes. This section lists all 123 tools of full mode; a tool that does several things is listed under each kind of action it can take.
 
+In plain words, with these tools an agent can:
+
+- **Send** direct messages, WhatsApp, Telegram and Discord messages, WhatsApp broadcasts, and public replies to comments, mentions and reviews, in your name. Other people see them.
+- **Publish** posts on the networks you connected (now or scheduled), and edit, like, pin or repost published content. Posts are live as soon as they are published.
+- **Delete** Postgale's records (posts, media, stored conversations, webhooks, contacts), and, with the matching tool, live posts, comments, messages, WhatsApp templates and groups, and Discord messages, roles and events on the network itself.
+- **Pay**: nothing. No tool charges a card, takes a payment or changes the plan. Billing tools only read the plan or return a link that a person opens and confirms. Meta may charge for WhatsApp template messages and broadcasts.
+- **Change access**: nothing that grants access. No tool creates, revokes or changes API keys, connected apps, members or roles, and none can turn approval off. An agent can register webhooks, turn approval or the automated-message notice on, and change the public settings of the accounts you connected.
+
 ### Human approval queue
 
 - **Default.** Human approval is off for new workspaces (since December 2026), so until a person turns it on, these tools act right away (except the always-held cases below). Existing workspaces kept the setting they had.
@@ -346,7 +354,7 @@ Postgale's server has 123 tools. [What the tools can do (side effects)](#what-th
 
 **Full mode: all 123 tools are listed.** Use `https://postgale.com/mcp?mode=full` or send the header `X-Postgale-MCP-Mode: full`. The query parameter wins over the header.
 
-**Connector directories (apps mode): 113 tools are listed.** Clients that publish Postgale as a reviewed app, such as the Claude connectors directory and ChatGPT apps, get one tool per operation and no discovery tools. They do not get `list_post_comments` (the same operation as `list_comments`), `get_billing`, `get_billing_link`, `get_credits`, `discord_members`, `social_connections`, `whatsapp_calling`, `whatsapp_connect_number`, `whatsapp_get_media` or `whatsapp_register_number`, and those tools cannot be called there.
+**Directory clients (apps mode): 113 tools are listed.** Clients that list connectors in a curated directory (ChatGPT apps, for example) are recognised by the host of their OAuth redirect URI, not by their name, and get one tool per operation and no discovery tools. They do not get `list_post_comments` (the same operation as `list_comments`), `get_billing`, `get_billing_link`, `get_credits`, `discord_members`, `social_connections`, `whatsapp_calling`, `whatsapp_connect_number`, `whatsapp_get_media` or `whatsapp_register_number`, and those tools cannot be called there.
 
 The six agent tools (`get_status`, `get_billing`, `get_billing_link`, `wait_for_connection`, `get_workspace_settings` and `update_workspace_settings`) were turned on in December 2026. Before that, full mode listed 117 tools and apps mode 109.
 
@@ -368,9 +376,9 @@ The MCP server exposes the same operations as the REST API.
 
 Current pricing: https://postgale.com/pricing
 
-## Official MCP Registry
+## MCP Registry
 
-Postgale is listed in the official MCP Registry as `com.postgale/mcp`, version `1.1.1`:
+Postgale is published in the MCP Registry as `com.postgale/mcp`, version `1.1.1`:
 https://registry.modelcontextprotocol.io/v0/servers?search=com.postgale/mcp
 
 [`server.json`](server.json) in this repository is identical to the one the product publishes.
