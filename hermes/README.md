@@ -2,13 +2,13 @@
 
 The official [Postgale](https://postgale.com) plugin for [Hermes Agent](https://hermes-agent.nousresearch.com) and other clients that read [Agent Plugins](https://agent-plugins.org) packages. Publish and schedule posts to Instagram, Facebook Pages, Threads, TikTok, LinkedIn, Bluesky, Mastodon, Telegram and Discord, and send WhatsApp Business messages, through Postgale's hosted Model Context Protocol server.
 
-You choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps. New workspaces start with it on.
+You choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps.
 
 This is a portable Agent Plugins v1 package: `plugin.json`, `mcp.json` (the hosted MCP server at `https://postgale.com/mcp`, Streamable HTTP) and one `postgale` skill. There is no plugin code and no API key in the package: you sign in with your Postgale account through OAuth in the browser.
 
 ## What you need
 
-- A Postgale account: https://postgale.com/signup. There is a 3-day free trial (card required, nothing charged for 3 days, up to 3 accounts), then US$5 per connected account per month (accounts 1-10) and US$3 from the 11th, plus taxes. No free plan.
+- A Postgale account: https://postgale.com/signup. There is a 7-day free trial, no card needed (one account and 10 of each action), then US$5 per connected account per month (accounts 1-10) and US$3 from the 11th, plus taxes. No free plan.
 - At least one social account connected in Postgale. The skill hands you a connect link if none is.
 - Hermes Agent 1.0.0 or newer, with MCP support (with a pip install, the `mcp` extra: `pip install "hermes-agent[mcp]"`).
 
