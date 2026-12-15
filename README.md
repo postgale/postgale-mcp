@@ -17,31 +17,113 @@
 
 Postgale is the social media MCP server and API for AI agents. It is hosted by Logic Minds LLC, so there is nothing to install or run: connect your MCP client to the hosted endpoint. This repository contains documentation and the registry `server.json` only, no code.
 
-## What the tools can do
+## What the tools can do (side effects)
 
-Postgale's MCP tools act on the social accounts you connect, in your name. Many of them publish, send, delete or change access. This is every tool the server offers in full mode (123 tools). A tool that does several things is listed under each kind of action it can take.
+Postgale's MCP tools act on the social accounts you connect, in your name. Many of them publish, send, delete or change settings, on the networks or in your Postgale workspace. Every tool declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes. This section lists all 123 tools of full mode; a tool that does several things is listed under each kind of action it can take.
 
-**Publish, schedule or send.** These put posts, replies or messages live, now or at a scheduled time: `create_post`, `publish_post`, `retry_post`, `bulk_upload_posts`, `reply_to_comment`, `reply_to_mention`, `reply_to_review`, `send_message`, `start_conversation`, `whatsapp_send_message`, `whatsapp_send_flow`, `broadcasts`, `discord_send_dm`, `send_typing`.
+### Human approval queue
 
-**Edit or manage published content.** These change posts, comments and messages that already exist, or act on them (pin, like, repost, follow, hide, hand over a conversation): `update_post`, `manage_published_post`, `pin_post`, `moderate_comment`, `like_post`, `social_engagement`, `x_engagement`, `manage_message`, `mark_conversation_read`, `whatsapp_mark_read`, `discord_pins`, `discord_message`, `meta_conversation_action`, `tiktok_business_ad_authorization`. `x_engagement` is marked coming soon.
+- **Default.** Human approval is off for new workspaces (since December 2026), so until a person turns it on, these tools act right away (except the always-held cases below). Existing workspaces kept the setting they had.
+- **Scope.** An owner or admin can require approval for the whole workspace, or only for specific accounts, API keys or connected apps. `get_workspace_settings` and `get_api_key_info` show what applies.
+- **Held while approval applies.** New posts from `create_post`, `publish_post`, `retry_post` and `bulk_upload_posts` become `pending_approval`. Outward actions return `{id, status: pending_approval}` and nothing is sent until a person approves: `reply_to_comment`, `moderate_comment`, `reply_to_mention`, `reply_to_review`, `send_message`, `start_conversation`, `whatsapp_send_message`, `whatsapp_send_flow`, `broadcasts` (send and schedule), `discord_message`, `discord_send_dm`, `discord_pins`, `pin_post`, `like_post`, `social_engagement`, `x_engagement`, `manage_published_post`, `manage_message`, `meta_conversation_action` (accept), `whatsapp_delete_template`, `telegram_bot_commands` (set and delete), `meta_account_settings` (set and delete), `tiktok_business_ad_authorization`, `create_webhook`, and Discord role, event and settings changes (`discord_roles`, `discord_events`, `discord_settings`).
+- **Refused, not queued, while approval applies.** WhatsApp Business account writes answer `approval_required`, for example `whatsapp_block_users`, `whatsapp_business_profile`, `whatsapp_automation`, `whatsapp_groups`, `whatsapp_commerce` and `whatsapp_flows`, and so does `whatsapp_register_number`.
+- **Act at once even while approval applies.** `delete_post` (deletes only Postgale's record and cancels a scheduled or pending post; it never removes a live post), `delete_media`, `delete_conversation` (deletes Postgale's stored copy, cannot be undone, nothing is deleted on the platform), `send_typing`, `mark_conversation_read` and `whatsapp_mark_read` (typing indicators and read receipts are visible to the other person), `upload_media`, the sync tools, and Postgale-internal data (`contacts`, `manage_profiles`, `manage_account_groups`, `update_account` labels).
+- **Always held, whatever the switch says.** Direct TikTok posts from an agent, and everything from an app connected (OAuth) by a workspace member who is not an owner or admin.
+- **Who approves.** Only an owner or admin approves, edits or rejects, in **Dashboard → Approvals**. No MCP tool approves. `update_workspace_settings` can only turn approval (or the automated-message notice) on; turning it off returns a link (`needsPerson`) for an owner or admin.
 
-**Delete, remove or block.** These delete posts (on the network where it allows it, or Postgale's record), comments, messages, media, webhooks, stored conversations, WhatsApp templates, Discord messages, roles and events, WhatsApp groups and participants, contacts, profiles and account groups, cancel broadcasts, or block WhatsApp users: `delete_post`, `delete_media`, `delete_webhook`, `delete_conversation`, `whatsapp_delete_template`, `whatsapp_manage_templates`, `whatsapp_block_users`, `manage_published_post`, `moderate_comment`, `manage_message`, `discord_message`, `discord_roles`, `discord_events`, `whatsapp_groups`, `contacts`, `manage_profiles`, `manage_account_groups`, `broadcasts`, `telegram_bot_commands`, `tiktok_business_ad_authorization`.
+### Publish or schedule posts
 
-**Change accounts, access and settings.**
+- `create_post`: saves a draft, schedules a post, or with `publishNow` publishes it LIVE right away.
+- `publish_post`: publishes a draft, scheduled or failed post LIVE now.
+- `retry_post`: publishes a failed or partially published post again now.
+- `bulk_upload_posts`: creates one post per CSV row (`dryRun` only validates).
+- `update_post`: replaces the text of a post that is not published yet (draft, scheduled, pending approval or failed).
+- `upload_media`, `whatsapp_upload_media`: store a file in Postgale, or upload it to WhatsApp for the number, for use in posts and messages.
 
-- Accounts and connections: `connect_account`, `select_connection`, `whatsapp_connect_number`, `whatsapp_register_number`, `discord_connect_channel`, `update_account`, `linkedin_organizations`, `manage_profiles`, `manage_account_groups`. No tool disconnects an account; a person does that in the dashboard.
-- Workspace, approval and webhooks: `update_workspace_settings`, `create_webhook`, `webhook_deliveries`. `update_workspace_settings` can only turn approval or the automated-message notice on; turning them off returns a link for an owner or admin. `create_webhook` returns the signing secret once. No tool creates, revokes or changes API keys or connected apps, and no tool approves.
-- Network settings: `bluesky_settings`, `telegram_bot_commands`, `meta_account_settings`, `discord_settings`, `discord_roles`, `discord_events`, `whatsapp_business_profile`, `whatsapp_automation`, `whatsapp_groups`, `whatsapp_calling`, `whatsapp_commerce`, `whatsapp_conversions`, `whatsapp_sandbox`. These change Discord roles and events, WhatsApp groups, business profile, automation, calling and commerce settings, Instagram and Messenger DM menus, Telegram bot commands and Bluesky languages, and send click-to-WhatsApp conversion events to Meta.
-- Media, templates, flows and contacts: `upload_media`, `whatsapp_upload_media`, `whatsapp_create_template`, `whatsapp_manage_templates`, `whatsapp_flows`, `contacts`.
-- Sync stored data from the networks: `sync_external_posts`, `sync_conversations`, `tiktok_business_insights`, `tiktok_business_check_permissions`.
+### Delete posts and other data
 
-**Billing and payments.** `get_billing`, `get_billing_link`, `get_credits` only read: the plan and trial, a link for the person to open to pay, add an account or cancel, and the prepaid X credit. No tool takes a payment, charges a card or changes the plan. Meta may charge your WhatsApp Business Account for template messages and broadcasts.
+- `manage_published_post` (delete): removes a LIVE post from Facebook (not stories), Threads, X, LinkedIn, Telegram, Discord, Bluesky and Mastodon. Not Instagram or TikTok: a person deletes those in the app.
+- `delete_post`: deletes only Postgale's record (and cancels a scheduled or pending post); a live post stays on the platform.
+- `delete_media`, `delete_webhook`: delete an uploaded file or a webhook endpoint.
+- `delete_conversation`: deletes Postgale's stored copy of a conversation and its messages; nothing is deleted on the platform.
+- `manage_message` (delete): deletes a message on the platform.
+- `moderate_comment` (delete, hide): deletes or hides comments.
+- `whatsapp_delete_template`, `whatsapp_manage_templates` (delete_variant): delete WhatsApp message templates.
+- `discord_message` (delete), `discord_roles` (delete), `discord_events` (delete, cancel): delete Discord messages, roles and events.
+- `whatsapp_groups` (delete, remove_participants): delete WhatsApp groups or remove participants.
+- `contacts`, `manage_profiles`, `manage_account_groups`: delete contacts, profiles and account groups (deleting a profile or group leaves its accounts connected).
+- `telegram_bot_commands` (delete): clears a Telegram bot's commands.
+- `broadcasts` (cancel): cancels a WhatsApp broadcast.
 
-**Read only.** These only read: `get_status`, `wait_for_connection`, `get_workspace_settings`, `get_api_key_info`, `list_content_rules`, `list_accounts`, `get_account_health`, `get_analytics_report`, `list_media`, `get_media`, `list_posts`, `list_actions`, `get_action`, `get_post`, `validate_post`, `list_post_comments`, `list_comments`, `list_platform_posts`, `get_analytics`, `list_mentions`, `social_connections`, `social_search`, `list_inbox_mentions`, `list_inbound_events`, `list_conversations`, `get_conversation_messages`, `x_search_posts`, `x_lookup`, `search_conversations`, `get_message_attachment`, `whatsapp_get_phone_number`, `whatsapp_list_templates`, `whatsapp_get_template`, `whatsapp_get_media`, `discord_members`, `whatsapp_insights`, `tiktok_get_creator_info`, `tiktok_business_get_settings`, `tiktok_business_get_profile`, `tiktok_business_list_videos`, `tiktok_business_search_hashtags`, `tiktok_business_list_music`, `tiktok_business_search_locations`, `tiktok_get_profile`, `tiktok_list_videos`, `instagram_lookup`, `facebook_page_data`, `list_reviews`, `linkedin_resolve_mention`, `linkedin_analytics`, `list_webhooks`. `x_search_posts` and `x_lookup` are marked coming soon.
+### Send messages and replies
 
-Read-only API keys and connected apps never see the write tools, and calling one by name returns `403 read_only_key`. A key or app limited to some accounts can only act on those accounts.
+These are LIVE and visible to other people.
 
-Human approval can be required for the whole workspace, or only for specific accounts, API keys or AI apps. It is off by default for new workspaces, so until a person turns it on these tools act right away. While approval applies, posts and actions wait for an owner or admin in **Dashboard → Approvals** (see [Human review where you choose](#human-review-where-you-choose)). Direct TikTok posts from an agent always wait for a person.
+- `send_message`: a direct message on Instagram, Messenger, WhatsApp, X, Telegram, Bluesky or TikTok Business. In general it cannot be edited or deleted afterwards; Telegram messages can, with `manage_message`.
+- `start_conversation`: the first direct message to someone on Bluesky (X is coming soon).
+- `whatsapp_send_message`, `whatsapp_send_flow`: a WhatsApp message, or an interactive WhatsApp Flow message.
+- `broadcasts`: one LIVE WhatsApp template message per recipient, now or scheduled. Meta may charge your WhatsApp Business Account.
+- `discord_send_dm`, `discord_message`: a Discord direct message from Postgale's bot; threads and crossposts in a channel.
+- `reply_to_comment`, `moderate_comment`, `reply_to_mention`, `reply_to_review`: public replies and comments.
+- `meta_conversation_action` (accept): accepts an Instagram or Messenger message request by replying to it.
+- `send_typing`, `mark_conversation_read`, `whatsapp_mark_read`: typing indicators and read receipts the other person sees.
+- `whatsapp_calling` (request_permission, call): sends a call-permission prompt or places a business-initiated call.
+
+### Billing and checkout links
+
+- `get_billing`, `get_credits`: read the plan and trial, and the prepaid X credit.
+- `get_billing_link`: returns a link for the person to open (pay or start the trial, add an account, manage card and invoices, cancel). Only an owner or admin can pay or cancel there, and the person confirms on the page.
+- No tool charges a card, takes a payment or changes the plan. X actions (coming soon) debit the workspace's prepaid X credit at X's price and fail with `402 insufficient_x_credit` when it does not cover them; a person tops up. Meta may charge for WhatsApp template messages and broadcasts.
+
+### Workspace settings and access
+
+- `update_workspace_settings`: turns approval or the automated-message notice on (audited); it cannot turn them off.
+- `create_webhook`: registers a webhook endpoint; the signing secret is shown once.
+- `webhook_deliveries`: lists, redelivers or tests webhook deliveries.
+- `delete_webhook`: deletes a webhook endpoint.
+- No tool creates, revokes or changes API keys or connected apps, changes members or roles, or approves. Read-only keys and apps don't see write tools (calling one by name returns `403 read_only_key`). A key or app limited to some accounts can act only on those.
+
+### Connect and disconnect accounts
+
+- `connect_account`: returns an OAuth link (valid 10 minutes) the account owner opens; Telegram returns a one-time code. Bluesky has no OAuth: it takes the handle and an app password (not the account password), so an agent can see that app password if it is passed through the tool; the dashboard is the alternative.
+- `select_connection`: completes a pending connection (for example which Facebook Pages).
+- `whatsapp_connect_number`, `whatsapp_register_number`: connect a WhatsApp number with an existing token, and register it for the Cloud API.
+- `discord_connect_channel`: binds Discord channels as accounts.
+- `linkedin_organizations` (coming soon): switches a LinkedIn account between the personal profile and a company page.
+- `update_account`: changes Postgale's labels for an account (reference, display overrides, profile).
+- No tool disconnects an account; a person does that in the dashboard.
+
+### Network and account settings
+
+These change public settings of the connected accounts.
+
+- `meta_account_settings`: Instagram and Messenger ice breakers, menus and greeting, and Facebook Page info.
+- `bluesky_settings`: the Bluesky account's default post languages.
+- `telegram_bot_commands`: the Telegram bot's command menu.
+- `discord_settings`, `discord_roles`, `discord_events`: the Discord account's channel and webhook identity, server roles, and scheduled events.
+- `whatsapp_business_profile`, `whatsapp_automation`, `whatsapp_groups`, `whatsapp_calling`, `whatsapp_commerce`: the WhatsApp number's public profile, automation, groups, calling and commerce settings.
+- `whatsapp_block_users`: blocks or unblocks people on the WhatsApp number.
+- `whatsapp_create_template`, `whatsapp_manage_templates`, `whatsapp_flows`: submit and change WhatsApp message templates and Flows (publishing a Flow cannot be undone).
+- `whatsapp_conversions`: sends conversion events of Click-to-WhatsApp ad conversations to Meta.
+- `whatsapp_sandbox`: starts a session on Postgale's shared sandbox number (sends the activation template to the phone).
+- `tiktok_business_ad_authorization`: turns Spark Ads authorization of a TikTok Business post on or off.
+
+### Edit or engage with published content
+
+- `manage_published_post` (edit): replaces the text of a live post (Facebook, Telegram, Discord, X, LinkedIn).
+- `moderate_comment` (hide, unhide, like): acts on comments publicly.
+- `manage_message` (edit, react): edits a sent message or reacts to one.
+- `like_post`, `pin_post`: like or pin a post, LIVE.
+- `social_engagement`: repost, bookmark or follow on Bluesky and Mastodon.
+- `x_engagement` (coming soon): repost, like, bookmark or follow on X.
+- `discord_pins`, `discord_message` (thread, crosspost): pin Discord messages, start threads, crosspost announcements.
+- `meta_conversation_action` (thread_control): passes or takes an Instagram or Messenger conversation between apps.
+
+### Read only
+
+These only read: `get_status`, `wait_for_connection`, `get_workspace_settings`, `get_api_key_info`, `list_content_rules`, `list_accounts`, `get_account_health`, `get_analytics_report`, `list_media`, `get_media`, `list_posts`, `list_actions`, `get_action`, `get_post`, `validate_post`, `list_post_comments`, `list_comments`, `list_platform_posts`, `get_analytics`, `list_mentions`, `social_connections`, `social_search`, `list_inbox_mentions`, `list_inbound_events`, `list_conversations`, `get_conversation_messages`, `x_search_posts`, `x_lookup`, `search_conversations`, `get_message_attachment`, `whatsapp_get_phone_number`, `whatsapp_list_templates`, `whatsapp_get_template`, `whatsapp_get_media`, `discord_members`, `whatsapp_insights`, `tiktok_get_creator_info`, `tiktok_business_get_settings`, `tiktok_business_get_profile`, `tiktok_business_list_videos`, `tiktok_business_search_hashtags`, `tiktok_business_list_music`, `tiktok_business_search_locations`, `tiktok_get_profile`, `tiktok_list_videos`, `instagram_lookup`, `facebook_page_data`, `list_reviews`, `linkedin_resolve_mention`, `linkedin_analytics`, `list_webhooks`, plus `get_billing`, `get_billing_link` and `get_credits` above. `x_search_posts` and `x_lookup` are marked coming soon.
+
+The sync tools `sync_external_posts`, `sync_conversations`, `tiktok_business_insights` and `tiktok_business_check_permissions` read from the networks and store the result in Postgale, so they are marked as writes.
 
 ## Endpoint and transport
 
@@ -60,7 +142,7 @@ https://postgale.com/mcp
 - Scope `mcp` (plus `offline_access`), bearer token in the `Authorization` header
 - PKCE (S256), dynamic client registration (`/oauth/register`) and Client ID Metadata Documents (CIMD)
 - Grants: `authorization_code` and `refresh_token`
-- On the consent page you pick the workspace the app may use. Tick **Hold posts from this app for approval** to require human review for everything it creates.
+- On the consent page you pick the workspace the app may use. **Hold posts from this app for approval** is pre-ticked only when that workspace already requires approval, or when you are not an owner or admin there (then it is ticked and locked). Otherwise it starts unticked: tick it to hold everything the app creates.
 - Connected apps are listed, and can be revoked, under **Dashboard → Connected apps**.
 - OAuth tokens work on the MCP server only, not on the REST API.
 
@@ -70,12 +152,12 @@ https://postgale.com/mcp
 
 ## Human review where you choose
 
-- You choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps.
-- While approval applies, new posts are held as `pending_approval`. Comment replies, moderation, DMs, edits to live posts, WhatsApp sends and other writes queue as actions.
+- You choose what needs a human review. Approval is off by default for new workspaces; an owner or admin turns it on for the whole workspace, or requires it only for specific accounts, API keys or connected apps.
+- While approval applies, new posts are held as `pending_approval` and outward actions (comment replies and moderation, DMs, WhatsApp sends, edits and deletes of live posts, likes, pins and other engagement) queue as actions. Some WhatsApp Business writes are refused instead, and a few tools act at once (Postgale-only deletes, typing indicators and read receipts, uploads, syncs, internal data). See [Human approval queue](#human-approval-queue).
 - Only an owner or admin can approve, edit or reject, in **Dashboard → Approvals**. The MCP server has no approve tool, and API keys get `403` on the approve endpoint.
-- Direct TikTok posts from an agent always wait for a person.
+- Direct TikTok posts from an agent, and apps connected by a member who is not an owner or admin, are always held.
 - Every MCP write is recorded in the audit log. Signed webhooks report `post.published`, `post.failed` and `action.*` events.
-- Social network tokens are stored encrypted. The agent never sees passwords.
+- Social network tokens are stored encrypted. Agents never need account passwords; Bluesky uses an app password, which an agent can see if it is passed through `connect_account` (connect Bluesky in the dashboard to avoid that).
 
 ## Supported networks
 
@@ -254,7 +336,7 @@ The skill uses the MCP server above; add the server to your client first.
 
 ## Tools
 
-Postgale's server has 123 tools. [What the tools can do](#what-the-tools-can-do) lists every one of them by kind of action. Each declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes.
+Postgale's server has 123 tools. [What the tools can do (side effects)](#what-the-tools-can-do-side-effects) lists every one of them by kind of action. Each declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes.
 
 **Default (core mode): 17 tools are listed**, so connecting does not load every schema into the agent's context.
 
@@ -302,7 +384,7 @@ https://registry.modelcontextprotocol.io/v0/servers?search=com.postgale/mcp
 - llms.txt: https://postgale.com/llms.txt
 - Privacy: https://postgale.com/privacy
 - Terms: https://postgale.com/terms
-- Support: manu@postgale.com
+- Support: https://postgale.com/support and manu@postgale.com
 
 ## License
 

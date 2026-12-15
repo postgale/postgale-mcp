@@ -1,8 +1,8 @@
 {
   "name": "postgale",
   "displayName": "Postgale",
-  "version": "1.1.1",
-  "description": "Publish and schedule social posts from AI agents with a remote MCP server and REST API for Instagram, Facebook Pages, Threads, TikTok, LinkedIn, Bluesky, Mastodon, Telegram and Discord, and send WhatsApp Business messages. Its tools can publish posts, send messages, edit and delete posts, delete media, webhooks and stored conversations, block WhatsApp users and connect accounts; read-only keys get no write tools. Approval can be required: you choose what needs a human review. A person turns approval on or off for the whole workspace, or requires it only for specific accounts, API keys or AI apps. 7-day free trial, no card needed.",
+  "version": "1.1.2",
+  "description": "Hosted MCP server for AI agents on Instagram, Facebook Pages, Threads, TikTok, LinkedIn, Bluesky, Mastodon, Telegram, Discord and WhatsApp Business. Its tools publish, schedule, edit and delete posts, send messages and replies, and connect accounts. Human approval is off by default for new workspaces and can be required per workspace, account, API key or app; direct TikTok posts are always held.",
   "author": {
     "name": "Logic Minds LLC",
     "email": "manu@postgale.com"

@@ -33,7 +33,7 @@ Replace `sk_…` with the user's key.
 ## 3. Check the connection
 
 1. Make sure the `postgale` server shows as connected in Cline's MCP servers list.
-2. List its tools. By default 16 tools are listed (fewer with a read-only key), including `list_accounts`, `create_post`, `search_tools`, `describe_tool` and `call_tool`.
+2. List its tools. By default 17 tools are listed (fewer with a read-only key), including `list_accounts`, `create_post`, `search_tools`, `describe_tool` and `call_tool`.
 3. Call `list_accounts`. It is read-only and safe; it returns the social accounts connected to the user's workspace (an empty list is fine for a new workspace).
 
 If you get `401`, the key is missing, mistyped or revoked. If you get `405`, check the `type` field.
