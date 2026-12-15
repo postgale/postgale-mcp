@@ -1,0 +1,10 @@
+{
+  "name": "postgale",
+  "version": "1.1.1",
+  "description": "Let Gemini CLI publish and schedule social posts, send messages, reply to comments and edit or delete posts on Instagram, Facebook Pages, Threads, TikTok, LinkedIn, WhatsApp Business, Telegram, Discord, Bluesky and Mastodon through Postgale's hosted MCP server. Human approval can be required per workspace, account, API key or AI app; it is off by default.",
+  "mcpServers": {
+    "postgale": {
+      "httpUrl": "https://postgale.com/mcp"
+    }
+  }
+}
