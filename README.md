@@ -19,7 +19,7 @@ Postgale is the social media MCP server and API for AI agents. It is hosted by L
 
 ## What the tools can do (side effects)
 
-Postgale's MCP tools act on the social accounts you connect, in your name. Many of them publish, send, delete or change settings, on the networks or in your Postgale workspace. Every tool declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes. This section lists all 123 tools of full mode; a tool that does several things is listed under each kind of action it can take.
+Postgale's MCP tools act on the social accounts you connect, in your name. Many of them publish, send, delete or change settings, on the networks or in your Postgale workspace. Every tool declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes. This section lists all 121 tools of full mode; a tool that does several things is listed under each kind of action it can take.
 
 In plain words, with these tools an agent can:
 
@@ -34,7 +34,7 @@ In plain words, with these tools an agent can:
 - **Default.** Human approval is off for new workspaces (since December 2026), so until a person turns it on, these tools act right away (except the always-held cases below). Existing workspaces kept the setting they had.
 - **Scope.** An owner or admin can require approval for the whole workspace, or only for specific accounts, API keys or connected apps. `get_workspace_settings` and `get_api_key_info` show what applies.
 - **Held while approval applies.** New posts from `create_post`, `publish_post`, `retry_post` and `bulk_upload_posts` become `pending_approval`. Outward actions return `{id, status: pending_approval}` and nothing is sent until a person approves: `reply_to_comment`, `moderate_comment`, `reply_to_mention`, `reply_to_review`, `send_message`, `start_conversation`, `whatsapp_send_message`, `whatsapp_send_flow`, `broadcasts` (send and schedule), `discord_message`, `discord_send_dm`, `discord_pins`, `pin_post`, `like_post`, `social_engagement`, `x_engagement`, `manage_published_post`, `manage_message`, `meta_conversation_action` (accept), `whatsapp_delete_template`, `telegram_bot_commands` (set and delete), `meta_account_settings` (set and delete), `tiktok_business_ad_authorization`, `create_webhook`, and Discord role, event and settings changes (`discord_roles`, `discord_events`, `discord_settings`).
-- **Refused, not queued, while approval applies.** WhatsApp Business account writes answer `approval_required`, for example `whatsapp_block_users`, `whatsapp_business_profile`, `whatsapp_automation`, `whatsapp_groups`, `whatsapp_commerce` and `whatsapp_flows`, and so does `whatsapp_register_number`.
+- **Refused, not queued, while approval applies.** WhatsApp Business account writes answer `approval_required`, for example `whatsapp_block_users`, `whatsapp_business_profile`, `whatsapp_automation`, `whatsapp_groups`, `whatsapp_commerce` and `whatsapp_flows`.
 - **Act at once even while approval applies.** `delete_post` (deletes only Postgale's record and cancels a scheduled or pending post; it never removes a live post), `delete_media`, `delete_conversation` (deletes Postgale's stored copy, cannot be undone, nothing is deleted on the platform), `send_typing`, `mark_conversation_read` and `whatsapp_mark_read` (typing indicators and read receipts are visible to the other person), `upload_media`, the sync tools, and Postgale-internal data (`contacts`, `manage_profiles`, `manage_account_groups`, `update_account` labels).
 - **Always held, whatever the switch says.** Direct TikTok posts from an agent, and everything from an app connected (OAuth) by a workspace member who is not an owner or admin.
 - **Who approves.** Only an owner or admin approves, edits or rejects, in **Dashboard → Approvals**. No MCP tool approves. `update_workspace_settings` can only turn approval (or the automated-message notice) on; turning it off returns a link (`needsPerson`) for an owner or admin.
@@ -93,9 +93,9 @@ These are LIVE and visible to other people.
 
 ### Connect and disconnect accounts
 
-- `connect_account`: returns an OAuth link (valid 10 minutes) the account owner opens; Telegram returns a one-time code. Bluesky has no OAuth: it takes the handle and an app password (not the account password), so an agent can see that app password if it is passed through the tool; the dashboard is the alternative.
+- `connect_account`: returns an OAuth link (valid 10 minutes) the account owner opens; Telegram returns a one-time code. Bluesky has no OAuth and the tool takes no passwords: it returns a link to Dashboard → Accounts, where the owner enters the handle and a Bluesky app password (not the account password).
 - `select_connection`: completes a pending connection (for example which Facebook Pages).
-- `whatsapp_connect_number`, `whatsapp_register_number`: connect a WhatsApp number with an existing token, and register it for the Cloud API.
+- WhatsApp numbers connect through Meta's Embedded Signup (`connect_account` with `whatsapp`). No MCP tool takes a WhatsApp access token or two-step PIN; connecting a number with an existing token and registering it are done over the REST API (POST /whatsapp/connect and POST /whatsapp/accounts/{id}/register).
 - `discord_connect_channel`: binds Discord channels as accounts.
 - `linkedin_organizations` (coming soon): switches a LinkedIn account between the personal profile and a company page.
 - `update_account`: changes Postgale's labels for an account (reference, display overrides, profile).
@@ -165,7 +165,7 @@ https://postgale.com/mcp
 - Only an owner or admin can approve, edit or reject, in **Dashboard → Approvals**. The MCP server has no approve tool, and API keys get `403` on the approve endpoint.
 - Direct TikTok posts from an agent, and apps connected by a member who is not an owner or admin, are always held.
 - Every MCP write is recorded in the audit log. Signed webhooks report `post.published`, `post.failed` and `action.*` events.
-- Social network tokens are stored encrypted. Agents never need account passwords; Bluesky uses an app password, which an agent can see if it is passed through `connect_account` (connect Bluesky in the dashboard to avoid that).
+- Social network tokens are stored encrypted. No MCP tool takes a third-party password, access token or PIN: Bluesky (an app password), WhatsApp number tokens and PINs, and the SIP password of WhatsApp calling are entered in the dashboard or sent over the REST API (whichever the feature has), never through an agent's tool call.
 
 ## Supported networks
 
@@ -344,7 +344,7 @@ The skill uses the MCP server above; add the server to your client first.
 
 ## Tools
 
-Postgale's server has 123 tools. [What the tools can do (side effects)](#what-the-tools-can-do-side-effects) lists every one of them by kind of action. Each declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes.
+Postgale's server has 121 tools. [What the tools can do (side effects)](#what-the-tools-can-do-side-effects) lists every one of them by kind of action. Each declares MCP annotations (read-only, destructive, open-world) so clients can ask for confirmation before writes.
 
 **Default (core mode): 17 tools are listed**, so connecting does not load every schema into the agent's context.
 
@@ -352,9 +352,9 @@ Postgale's server has 123 tools. [What the tools can do (side effects)](#what-th
 - 3 discovery tools for everything else: `search_tools` (find a tool by keywords or group), `describe_tool` (read its input schema and annotations), `call_tool` (run it)
 - Every tool can still be called directly by name, listed or not.
 
-**Full mode: all 123 tools are listed.** Use `https://postgale.com/mcp?mode=full` or send the header `X-Postgale-MCP-Mode: full`. The query parameter wins over the header.
+**Full mode: all 121 tools are listed.** Use `https://postgale.com/mcp?mode=full` or send the header `X-Postgale-MCP-Mode: full`. The query parameter wins over the header.
 
-**Directory clients (apps mode): 113 tools are listed.** Clients that list connectors in a curated directory (ChatGPT apps, for example) are recognised by the host of their OAuth redirect URI, not by their name, and get one tool per operation and no discovery tools. They do not get `list_post_comments` (the same operation as `list_comments`), `get_billing`, `get_billing_link`, `get_credits`, `discord_members`, `social_connections`, `whatsapp_calling`, `whatsapp_connect_number`, `whatsapp_get_media` or `whatsapp_register_number`, and those tools cannot be called there.
+**Directory clients (apps mode): 113 tools are listed.** Clients that list connectors in a curated directory (ChatGPT apps, for example) are recognised by the host of their OAuth redirect URI, not by their name, and get one tool per operation and no discovery tools. They do not get `list_post_comments` (the same operation as `list_comments`), `get_billing`, `get_billing_link`, `get_credits`, `discord_members`, `social_connections`, `whatsapp_calling` or `whatsapp_get_media`, and those tools cannot be called there.
 
 The six agent tools (`get_status`, `get_billing`, `get_billing_link`, `wait_for_connection`, `get_workspace_settings` and `update_workspace_settings`) were turned on in December 2026. Before that, full mode listed 117 tools and apps mode 109.
 
