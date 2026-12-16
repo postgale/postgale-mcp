@@ -10,7 +10,7 @@
   <a href="https://postgale.com/docs/mcp">Docs</a> · <a href="https://postgale.com">Website</a> · <a href="https://postgale.com/signup">Sign up</a>
 </p>
 
-Postgale is the social media MCP server and API for AI agents. It is hosted by Logic Minds LLC, so there is nothing to install or run: connect your MCP client to the hosted endpoint. This repository contains documentation and the registry `server.json` only, no code.
+Postgale is the social media MCP server and API for AI agents. It is hosted by Logic Minds LLC, so there is nothing to set up or run locally: connect your MCP client to the hosted endpoint. This repository contains documentation and the registry `server.json` only, no code.
 
 ## What the tools can do (side effects)
 
@@ -196,7 +196,7 @@ Add Postgale as a remote HTTP MCP server with the URL https://postgale.com/mcp; 
 
 ### Claude Code
 
-Install the Postgale plugin (MCP server plus the Postgale skill) from this repository's plugin marketplace, or add a remote HTTP MCP server with the URL https://postgale.com/mcp. Then authenticate with your Postgale account from Claude Code's MCP menu. An API key also works instead of signing in. Docs: https://postgale.com/docs/mcp
+Add the Postgale plugin (MCP server plus the Postgale skill) from this repository's plugin marketplace, or add a remote HTTP MCP server with the URL https://postgale.com/mcp. Then authenticate with your Postgale account from Claude Code's MCP menu. An API key also works instead of signing in. Docs: https://postgale.com/docs/mcp
 
 ### Cline
 
