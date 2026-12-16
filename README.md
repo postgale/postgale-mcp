@@ -7,11 +7,6 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2E5A10" alt="License: MIT"></a>
-  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.postgale/mcp"><img src="https://img.shields.io/badge/MCP%20Registry-com.postgale%2Fmcp-C4F77E?labelColor=2E5A10" alt="MCP Registry: com.postgale/mcp"></a>
-</p>
-
-<p align="center">
   <a href="https://postgale.com/docs/mcp">Docs</a> · <a href="https://postgale.com">Website</a> · <a href="https://postgale.com/signup">Sign up</a>
 </p>
 
