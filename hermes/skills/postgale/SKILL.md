@@ -19,20 +19,16 @@ By default the server lists 17 tools: 14 core tools for accounts, media, posts a
 
 Call `list_accounts` first.
 
-- **The tools are missing or the call fails with 401 / "requires sign-in"**: Postgale is not signed in yet. Do not retry. Ask the user to run this once and finish the sign-in in the browser, then start a new session:
+- **The tools are missing or the call fails with 401 / "requires sign-in"**: Postgale is not signed in yet. Do not retry. Ask the user to finish the Postgale sign-in from Hermes (it opens the browser), then start a new session.
 
-  ```bash
-  hermes mcp login postgale
-  ```
-
-  On the consent page they pick the workspace Hermes may use. On a headless host they can use SSH port forwarding for the callback, as described in Hermes's OAuth docs. `get_api_key_info` shows which approval policy applies.
+  On the consent page they pick the workspace Hermes may use. On a host without a browser, Hermes's sign-in docs explain how to complete it. `get_api_key_info` shows which approval policy applies.
 - **No Postgale account yet**: they can create one at https://postgale.com/signup. There is a 7-day free trial, no card needed (one account and 10 of each action), then US$5 per connected account per month for accounts 1 to 10 and US$3 from the 11th, plus taxes. There is no free plan.
 
 ## 2. Pick the account
 
 - Never invent an account. With one connected account for the network, use it. With several, ask which one before anything that writes.
-- If the network the user wants is not connected, or the account shows `status: needs_reconnect` (`get_account_health` checks the token live and also reports `tokenValid: false`, `lastError` and `recommendations`, so it can flag an account that `list_accounts` still shows as `active`; its result is cached for up to 10 minutes unless called with `refresh: true`), call `connect_account`, give the user the `authUrl` it returns (valid for 10 minutes), ask them to say when they are done, and call `list_accounts` again. To reconnect an existing account pass its `accountId`. Do not publish to an account that is not connected.
-- Exceptions: Telegram returns a one-time code (valid 15 minutes) instead of a link, which a chat admin sends as `/connect <code>` after adding the bot as admin; Mastodon needs the server's domain as `instance`; Bluesky has no link and the tool takes no passwords: it returns the Dashboard → Accounts link, where the owner enters the handle and a Bluesky app password (never the account password). Never ask the user to paste a password or token into the chat.
+- If the network the user wants is not connected, or the account shows `status: needs_reconnect` (`get_account_health` checks the connection live and reports whether it is still valid, the last error (`lastError`) and `recommendations`, so it can flag an account that `list_accounts` still shows as `active`; its result is cached for up to 10 minutes unless called with `refresh: true`), call `connect_account`, give the user the `authUrl` it returns (valid for 10 minutes), ask them to say when they are done, and call `list_accounts` again. To reconnect an existing account pass its `accountId`. Do not publish to an account that is not connected.
+- Exceptions: Telegram returns a one-time code (valid 15 minutes) instead of a link; after adding the bot as admin, a chat admin sends the code in the chat as the connect message the tool describes; Mastodon needs the server's domain as `instance`; Bluesky has no link and the tool takes no passwords: it returns the Dashboard → Accounts link, where the owner enters the handle and a Bluesky app password (never the account password). Never ask the user to paste a password into the chat.
 
 ## 3. Publish safely
 
@@ -57,6 +53,6 @@ After a timeout, check `get_post` or `list_posts` before retrying, so the same p
 
 ## Errors
 
-- Summarize errors by their message. Never print tokens or API keys.
+- Summarize errors by their message; never repeat an API key in the reply.
 - A 429 means a rate limit was reached (by default 60 requests per minute per API key or per OAuth grant). Wait the number of seconds in `Retry-After` before retrying. On the MCP endpoint (`/mcp`) a rate limit arrives as a JSON-RPC error with code `-32000` whose message says "retry after N seconds": read N from the message and wait that many seconds before retrying. The publishing caps (`velocity_limited`, `daily_post_cap_reached`) also answer 429 with `Retry-After`.
 - A 402 with `card_required`, `trial_expired`, `payment_required` or `seat_limit_reached` is a billing error. Tell the user that billing must be fixed in Postgale, and do not retry.

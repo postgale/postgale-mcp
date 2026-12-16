@@ -130,10 +130,7 @@ The sync tools `sync_external_posts`, `sync_conversations`, `tiktok_business_ins
 
 ## Endpoint and transport
 
-```
-https://postgale.com/mcp
-```
-
+- Endpoint: `https://postgale.com/mcp`
 - Alias: `https://postgale.com/api/mcp`
 - Transport: Streamable HTTP, stateless
 - An unauthenticated `initialize` or `tools/list` returns `401`. This is expected: the client has to sign in or send an API key.
@@ -149,7 +146,7 @@ https://postgale.com/mcp
 - Connected apps are listed, and can be revoked, under **Dashboard → Connected apps**.
 - OAuth tokens work on the MCP server only, not on the REST API.
 
-**API key.** Send `Authorization: Bearer sk_…` with a key from **Dashboard → API keys**. A key acts for one organization (workspace), can be revoked, and can be read-only or limited to some accounts.
+**API key.** Create a key in **Dashboard → API keys** (keys start with `sk_`) and send it as a bearer token in the Authorization header. A key acts for one organization (workspace), can be revoked, and can be read-only or limited to some accounts.
 
 **Rate limit.** Shared with the REST API: by default 60 requests per minute per key or connected app.
 
@@ -183,159 +180,43 @@ Create an account first: https://postgale.com/signup
 
 ### Claude (claude.ai and Claude Desktop)
 
-Settings → Connectors → **Add custom connector**, paste `https://postgale.com/mcp`, then **Connect**. This works in claude.ai, Claude Desktop and mobile. Guide: https://postgale.com/guides/claude
-
-To use an API key in Claude Desktop instead, go through the `mcp-remote` bridge. Keep the key in the environment so it is not split on the space. `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "postgale": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://postgale.com/mcp", "--header", "Authorization:${POSTGALE_AUTH}"],
-      "env": { "POSTGALE_AUTH": "Bearer sk_…" }
-    }
-  }
-}
-```
+Add a custom connector with the URL https://postgale.com/mcp and sign in with your Postgale account. This works in claude.ai, Claude Desktop and mobile. API-key setups for Claude Desktop are covered in the guide. Guide: https://postgale.com/guides/claude
 
 ### ChatGPT
 
-Settings → Apps & Connectors → Advanced → **Developer mode**, then **Create** (or **Add connector**), paste `https://postgale.com/mcp` and choose OAuth authentication. Guide: https://postgale.com/guides/chatgpt
+In ChatGPT, open Apps & Connectors, turn on **Developer mode** under Advanced, then create a connector with the URL https://postgale.com/mcp, choose OAuth authentication and sign in with your Postgale account. Guide: https://postgale.com/guides/chatgpt
 
 ### Cursor
 
-One click: [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=postgale&config=eyJ1cmwiOiJodHRwczovL3Bvc3RnYWxlLmNvbS9tY3AifQ%3D%3D)
-
-If the link does not open from your browser, paste this into the address bar:
-
-```
-cursor://anysphere.cursor-deeplink/mcp/install?name=postgale&config=eyJ1cmwiOiJodHRwczovL3Bvc3RnYWxlLmNvbS9tY3AifQ%3D%3D
-```
-
-Or add it to `mcp.json` with only the URL; Cursor shows a sign-in prompt:
-
-```json
-{
-  "mcpServers": {
-    "postgale": {
-      "url": "https://postgale.com/mcp"
-    }
-  }
-}
-```
-
-With an API key:
-
-```json
-{
-  "mcpServers": {
-    "postgale": {
-      "url": "https://postgale.com/mcp",
-      "headers": { "Authorization": "Bearer sk_…" }
-    }
-  }
-}
-```
-
-Guide: https://postgale.com/guides/cursor
+Add Postgale as a remote MCP server with the URL https://postgale.com/mcp; Cursor shows a sign-in prompt for your Postgale account. You can also use an API key instead of signing in. Guide: https://postgale.com/guides/cursor
 
 ### VS Code
 
-`.vscode/mcp.json` with only the URL; VS Code shows a sign-in prompt:
-
-```json
-{
-  "servers": {
-    "postgale": {
-      "type": "http",
-      "url": "https://postgale.com/mcp"
-    }
-  }
-}
-```
-
-With an API key, add `"headers": { "Authorization": "Bearer sk_…" }` to the `postgale` entry. Guide: https://postgale.com/guides/vscode
+Add Postgale as a remote HTTP MCP server with the URL https://postgale.com/mcp; VS Code shows a sign-in prompt for your Postgale account. You can also use an API key instead of signing in. Guide: https://postgale.com/guides/vscode
 
 ### Claude Code
 
-```bash
-claude mcp add --transport http postgale https://postgale.com/mcp
-```
-
-Then run `/mcp` in Claude Code and choose **Authenticate**. With an API key instead:
-
-```bash
-claude mcp add --transport http postgale https://postgale.com/mcp --header "Authorization: Bearer sk_…"
-```
-
-Or install it as a Claude Code plugin (MCP server plus the Postgale skill):
-
-```text
-/plugin marketplace add postgale/postgale-mcp
-/plugin install postgale@postgale
-```
-
-On Claude Code 2.1.275 or later, one step: `/plugin install postgale --marketplace postgale/postgale-mcp`. Then run `/mcp` and choose **Authenticate**.
-
-Docs: https://postgale.com/docs/mcp
+Install the Postgale plugin (MCP server plus the Postgale skill) from this repository's plugin marketplace, or add a remote HTTP MCP server with the URL https://postgale.com/mcp. Then authenticate with your Postgale account from Claude Code's MCP menu. An API key also works instead of signing in. Docs: https://postgale.com/docs/mcp
 
 ### Cline
 
-Create an API key in **Dashboard → API keys** at https://postgale.com, then add this to `cline_mcp_settings.json` (in the extension: MCP Servers → Configure → **Configure MCP Servers**; in Cline CLI: `~/.cline/data/settings/cline_mcp_settings.json`):
-
-```json
-{
-  "mcpServers": {
-    "postgale": {
-      "type": "streamableHttp",
-      "url": "https://postgale.com/mcp",
-      "headers": { "Authorization": "Bearer sk_…" },
-      "disabled": false
-    }
-  }
-}
-```
-
-`"type": "streamableHttp"` is **required**. Without it Cline falls back to the legacy SSE transport and the server answers `405`.
-
-With Cline CLI:
-
-```bash
-cline mcp add postgale --transport streamableHttp --header "Authorization: Bearer sk_…" --yes https://postgale.com/mcp
-```
-
-Install steps written for agents: [llms-install.md](llms-install.md)
+Cline uses an API key instead of MCP sign-in. Create a key in **Dashboard → API keys** at https://postgale.com, then add a remote MCP server with the URL https://postgale.com/mcp and send the key as a bearer token in the Authorization header. The transport must be Streamable HTTP: otherwise Cline falls back to the legacy SSE transport and the server answers `405`. Guide: https://postgale.com/guides/cline
 
 ### OpenClaw
 
-```bash
-openclaw mcp set postgale '{"url":"https://postgale.com/mcp","transport":"streamable-http","auth":"oauth"}'
-openclaw mcp login postgale
-```
-
-`login` prints a Postgale sign-in link; approve it in the browser. On a server without a browser, use an API key instead, read from the `POSTGALE_API_KEY` environment variable so the key does not land in your shell history: `openclaw mcp set postgale '{"url":"https://postgale.com/mcp","transport":"streamable-http","headers":{"Authorization":"Bearer '"$POSTGALE_API_KEY"'"}}'`. Guide: https://postgale.com/guides/openclaw
+Add Postgale as a remote MCP server with the URL https://postgale.com/mcp (Streamable HTTP, OAuth), then sign in: OpenClaw gives you a Postgale sign-in link to approve in the browser. On a server without a browser, use an API key instead. Guide: https://postgale.com/guides/openclaw
 
 ### Any other client
 
-Point the client at `https://postgale.com/mcp` (Streamable HTTP). If it supports MCP authorization, it will offer the sign-in. Otherwise send the header:
-
-```
-Authorization: Bearer sk_…
-```
+Point the client at https://postgale.com/mcp (Streamable HTTP). If it supports MCP authorization, it will offer the sign-in. Otherwise create an API key in **Dashboard → API keys** and send it as a bearer token in the Authorization header.
 
 Guides for other clients, including Cline, Windsurf, Codex, n8n and Hermes: https://postgale.com/guides
 
 ## Agent skill
 
-[`skills/postgale/SKILL.md`](skills/postgale/SKILL.md) is an [Agent Skill](https://agentskills.io) that teaches an agent how to use the Postgale tools safely: check the connection, pick the right account, validate, confirm with the user before publishing, and report posts waiting for approval. It works in any client that reads skills.
+[`skills/postgale/SKILL.md`](skills/postgale/SKILL.md) is an [Agent Skill](https://agentskills.io) that teaches an agent how to use the Postgale tools safely: check the connection, pick the right account, validate, confirm with the user before publishing, and report posts waiting for approval. It works in any client that reads skills, and is also listed on skills.sh and ClawHub.
 
-```bash
-npx skills add postgale/postgale-mcp          # Claude Code, Cursor, Codex and other agents
-clawhub install postgale                      # OpenClaw
-```
-
-The skill uses the MCP server above; add the server to your client first.
+The skill uses the MCP server above; connect the server in your client first.
 
 ## Tools
 
@@ -359,7 +240,7 @@ Read-only API keys and connected apps never see write tools.
 
 The MCP server exposes the same operations as the REST API.
 
-- Base URL: `https://postgale.com/api/v1`, with `Authorization: Bearer sk_…` (API keys only)
+- Base URL: `https://postgale.com/api/v1`, with an API key sent as a bearer token in the Authorization header (API keys only)
 - OpenAPI 3.1: https://postgale.com/api/v1/openapi.json
 - Reference: https://postgale.com/docs/api-reference
 
