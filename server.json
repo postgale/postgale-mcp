@@ -4,7 +4,11 @@
   "title": "Postgale",
   "description": "Publish and schedule social posts from AI agents, with human review where you choose.",
   "websiteUrl": "https://postgale.com/docs/mcp",
-  "version": "1.1.1",
+  "repository": {
+    "url": "https://github.com/postgale/postgale-mcp",
+    "source": "github"
+  },
+  "version": "1.1.4",
   "remotes": [
     {
       "type": "streamable-http",

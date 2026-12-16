@@ -373,7 +373,7 @@ Current pricing: https://postgale.com/pricing
 
 ## MCP Registry
 
-Postgale is published in the MCP Registry as `com.postgale/mcp`, version `1.1.1`:
+Postgale is published in the MCP Registry as `com.postgale/mcp`, version `1.1.4`:
 https://registry.modelcontextprotocol.io/v0/servers?search=com.postgale/mcp
 
 [`server.json`](server.json) in this repository is identical to the one the product publishes.
