@@ -8,6 +8,7 @@
     "url": "https://postgale.com"
   },
   "homepage": "https://postgale.com/docs/mcp",
+  "privacyPolicyUrl": "https://postgale.com/privacy",
   "repository": "https://github.com/postgale/postgale-mcp",
   "license": "MIT"
 }
